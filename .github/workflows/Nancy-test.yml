@@ -6,14 +6,18 @@ on:
     branches:
       - master
     paths:
-      - 'Nancy/Nancy/*'
-      - 'Nancy/Nancy.Tests/*'
+      - 'Nancy/Nancy/**'
+      - 'Nancy/Nancy.Tests/**'
+      - 'Nancy/Nancy.UncheckedInternals/**'
+      - '.github/workflows/Nancy-test.yml'
   pull_request:
     branches:
       - master
     paths:
-      - 'Nancy/Nancy/*'
-      - 'Nancy/Nancy.Tests/*'
+      - 'Nancy/Nancy/**'
+      - 'Nancy/Nancy.Tests/**'
+      - 'Nancy/Nancy.UncheckedInternals/**'
+      - '.github/workflows/Nancy-test.yml'
 
 jobs:
   Nancy-test:
