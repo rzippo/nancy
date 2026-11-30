@@ -898,16 +898,14 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             return -right.Sign;
         // Otherwise both operands are finite, and continue below.
 
-        // Components held in BigInteger's sign field are Int32 values, and their cross-products compare in Int64.
+        // Components that are Int32 values other than Int32.MinValue have cross-products that compare in Int64.
         var leftNumerator = left.Numerator;
         var leftDenominator = left.Denominator;
         var rightNumerator = right.Numerator;
         var rightDenominator = right.Denominator;
-        if (BitsField(ref leftNumerator) is null && BitsField(ref leftDenominator) is null &&
-            BitsField(ref rightNumerator) is null && BitsField(ref rightDenominator) is null)
+        if (BigIntegerParts.TryGetInt32(leftNumerator, out Int32 a) && BigIntegerParts.TryGetInt32(leftDenominator, out Int32 b) &&
+            BigIntegerParts.TryGetInt32(rightNumerator, out Int32 c) && BigIntegerParts.TryGetInt32(rightDenominator, out Int32 d))
         {
-            Int32 a = SignField(ref leftNumerator), b = SignField(ref leftDenominator);
-            Int32 c = SignField(ref rightNumerator), d = SignField(ref rightDenominator);
             if (b == d)
                 return a < c ? -1 : a > c ? 1 : 0;
             else
@@ -1064,14 +1062,14 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             return x;
         else
         {
-            // Components held in BigInteger's sign field are Int32 values, and add in Int64.
+            // Components that are Int32 values other than Int32.MinValue add in Int64.
             var xn = x.Numerator;
             var xd = x.Denominator;
             var yn = y.Numerator;
             var yd = y.Denominator;
-            if (BitsField(ref xn) is null && BitsField(ref xd) is null &&
-                BitsField(ref yn) is null && BitsField(ref yd) is null)
-                return AddInt32Fractions(SignField(ref xn), SignField(ref xd), SignField(ref yn), SignField(ref yd));
+            if (BigIntegerParts.TryGetInt32(xn, out Int32 a) && BigIntegerParts.TryGetInt32(xd, out Int32 b) &&
+                BigIntegerParts.TryGetInt32(yn, out Int32 c) && BigIntegerParts.TryGetInt32(yd, out Int32 d))
+                return AddInt32Fractions(a, b, c, d);
             else
                 return AddLargeFractions(xn, xd, yn, yd);
         }
@@ -1099,11 +1097,11 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             {
                 var xNumerator = x.Numerator;
                 var yNumerator = y.Numerator;
-                Int32 xField = SignField(ref xNumerator), yField = SignField(ref yNumerator);
-                // A sign field other than ±1 holds the value itself, an Int32 other than ±1, and two of them multiply in an Int64.
-                if (xField != 1 && xField != -1 && yField != 1 && yField != -1)
-                    return new BigRational((Int64)xField * yField, 1, skipNormalize: true);
-                // Otherwise a numerator is ±1 or outside the sign field, and continues with the tests for ±1.
+                // Two Int32 values other than ±1 and Int32.MinValue multiply in an Int64.
+                if (BigIntegerParts.TryGetInt32(xNumerator, out Int32 xValue) && BigIntegerParts.TryGetInt32(yNumerator, out Int32 yValue) &&
+                    xValue != 1 && xValue != -1 && yValue != 1 && yValue != -1)
+                    return new BigRational((Int64)xValue * yValue, 1, skipNormalize: true);
+                // Otherwise a numerator is ±1 or not such an Int32, and continues with the tests for ±1.
             }
             if (x.Numerator.IsOne)
                 return y;
@@ -1123,14 +1121,14 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
         }
 
         // Fractions go to NoInlining helpers, so that zero and integer products do not pay for their frames.
-        // Components held in BigInteger's sign field are Int32 values, and their products are taken in Int64.
+        // Components that are Int32 values other than Int32.MinValue have products taken in Int64.
         var xn = x.Numerator;
         var xd = x.Denominator;
         var yn = y.Numerator;
         var yd = y.Denominator;
-        if (BitsField(ref xn) is null && BitsField(ref xd) is null &&
-            BitsField(ref yn) is null && BitsField(ref yd) is null)
-            return MultiplyInt32Fractions(SignField(ref xn), SignField(ref xd), SignField(ref yn), SignField(ref yd));
+        if (BigIntegerParts.TryGetInt32(xn, out Int32 a) && BigIntegerParts.TryGetInt32(xd, out Int32 b) &&
+            BigIntegerParts.TryGetInt32(yn, out Int32 c) && BigIntegerParts.TryGetInt32(yd, out Int32 d))
+            return MultiplyInt32Fractions(a, b, c, d);
         else
             return MultiplyLargeFractions(xn, xd, yn, yd);
     }
@@ -1164,11 +1162,11 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             {
                 var xNumerator = x.Numerator;
                 var yDenominator = y.Denominator;
-                Int32 xField = SignField(ref xNumerator), dField = SignField(ref yDenominator);
-                // A sign field other than ±1 holds the value itself, an Int32 other than ±1, and two of them multiply in an Int64.
-                if (xField != 1 && xField != -1 && dField != 1 && dField != -1)
-                    return new BigRational(y.Numerator.Sign * (Int64)xField * dField, 1, skipNormalize: true);
-                // Otherwise a value is ±1 or outside the sign field, and continues with the tests for ±1.
+                // Two Int32 values other than ±1 and Int32.MinValue multiply in an Int64.
+                if (BigIntegerParts.TryGetInt32(xNumerator, out Int32 xValue) && BigIntegerParts.TryGetInt32(yDenominator, out Int32 dValue) &&
+                    xValue != 1 && xValue != -1 && dValue != 1 && dValue != -1)
+                    return new BigRational(y.Numerator.Sign * (Int64)xValue * dValue, 1, skipNormalize: true);
+                // Otherwise a value is ±1 or not such an Int32, and continues with the tests for ±1.
             }
             if (x.Numerator.IsOne)
                 return Invert(y);
@@ -1186,17 +1184,14 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
         }
 
         // Fractions go to the multiplication's NoInlining helpers, which cancel x against the reciprocal ±d/|c|.
-        // Components held in BigInteger's sign field are Int32 values, and their products are taken in Int64.
+        // Components that are Int32 values other than Int32.MinValue have products taken in Int64.
         var xn = x.Numerator;
         var xd = x.Denominator;
         var yn = y.Numerator;
         var yd = y.Denominator;
-        if (BitsField(ref xn) is null && BitsField(ref xd) is null &&
-            BitsField(ref yn) is null && BitsField(ref yd) is null)
-        {
-            Int32 c = SignField(ref yn), d = SignField(ref yd);
-            return MultiplyInt32Fractions(SignField(ref xn), SignField(ref xd), c < 0 ? -d : d, Math.Abs(c));
-        }
+        if (BigIntegerParts.TryGetInt32(xn, out Int32 a) && BigIntegerParts.TryGetInt32(xd, out Int32 b) &&
+            BigIntegerParts.TryGetInt32(yn, out Int32 c) && BigIntegerParts.TryGetInt32(yd, out Int32 d))
+            return MultiplyInt32Fractions(a, b, c < 0 ? -d : d, Math.Abs(c));
         else
             return MultiplyLargeFractions(xn, xd, yn.Sign < 0 ? -yd : yd, BigInteger.Abs(yn));
     }
@@ -1228,42 +1223,6 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             b -= a;
         } while (b != 0);
         return (Int64)(a << shift);
-    }
-
-    // BigInteger's _sign field: the value itself when _bits is null, and its sign otherwise.
-    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_sign")]
-    private static extern ref Int32 SignField(ref BigInteger value);
-
-    // BigInteger's _bits field: null when the value is held in _sign, and otherwise its magnitude in 32-bit words, least significant first.
-    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bits")]
-    private static extern ref UInt32[]? BitsField(ref BigInteger value);
-
-    // Whether the value is an Int64 other than Int64.MinValue, and that value, read from BigInteger's _sign and _bits fields.
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static bool TryGetInt64(BigInteger value, out Int64 result)
-    {
-        UInt32[]? bits = BitsField(ref value);
-        Int32 signField = SignField(ref value);
-        if (bits is null)
-        {
-            result = signField;
-            return true;
-        }
-        else if (bits.Length == 1)
-        {
-            result = signField * (Int64)bits[0];
-            return true;
-        }
-        else if (bits.Length == 2 && bits[1] <= Int32.MaxValue)
-        {
-            result = signField * (Int64)(((UInt64)bits[1] << 32) | bits[0]);
-            return true;
-        }
-        else
-        {
-            result = 0;
-            return false;
-        }
     }
 
     // The exact 128-bit product of two Int64 values.
@@ -1373,8 +1332,8 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static BigRational AddLargeFractions(BigInteger a, BigInteger b, BigInteger c, BigInteger d)
     {
-        if (TryGetInt64(a, out Int64 a64) && TryGetInt64(b, out Int64 b64) &&
-            TryGetInt64(c, out Int64 c64) && TryGetInt64(d, out Int64 d64))
+        if (BigIntegerParts.TryGetInt64(a, out Int64 a64) && BigIntegerParts.TryGetInt64(b, out Int64 b64) &&
+            BigIntegerParts.TryGetInt64(c, out Int64 c64) && BigIntegerParts.TryGetInt64(d, out Int64 d64))
             return AddInt64Fractions(a64, b64, c64, d64);
         else if (b == d)
             return new BigRational(a + c, b);
@@ -1403,8 +1362,8 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int CompareLargeFractions(BigInteger a, BigInteger b, BigInteger c, BigInteger d)
     {
-        if (TryGetInt64(a, out Int64 a64) && TryGetInt64(b, out Int64 b64) &&
-            TryGetInt64(c, out Int64 c64) && TryGetInt64(d, out Int64 d64))
+        if (BigIntegerParts.TryGetInt64(a, out Int64 a64) && BigIntegerParts.TryGetInt64(b, out Int64 b64) &&
+            BigIntegerParts.TryGetInt64(c, out Int64 c64) && BigIntegerParts.TryGetInt64(d, out Int64 d64))
         {
             int leftSign = Math.Sign(a64), rightSign = Math.Sign(c64);
             if (b64 == d64)
@@ -1494,7 +1453,7 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
     }
 
     // Multiplies the reduced fractions a/b and c/d into a reduced fraction: ±1 over a denominator times an integer through ProductFromOnePair, components that are Int64 values other than Int64.MinValue through MultiplyInt64Fractions, the rest by cancelling in BigInteger.
-    // At least one component is outside the sign field, and the denominators are positive.
+    // At least one component is not an Int32 other than Int32.MinValue, and the denominators are positive.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static BigRational MultiplyLargeFractions(BigInteger a, BigInteger b, BigInteger c, BigInteger d)
     {
@@ -1503,8 +1462,8 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
             return ProductFromOnePair(a.IsOne ? c : -c, b);
         else if (b.IsOne && (c.IsOne || c == BigInteger.MinusOne))
             return ProductFromOnePair(c.IsOne ? a : -a, d);
-        else if (TryGetInt64(a, out Int64 a64) && TryGetInt64(b, out Int64 b64) &&
-            TryGetInt64(c, out Int64 c64) && TryGetInt64(d, out Int64 d64))
+        else if (BigIntegerParts.TryGetInt64(a, out Int64 a64) && BigIntegerParts.TryGetInt64(b, out Int64 b64) &&
+            BigIntegerParts.TryGetInt64(c, out Int64 c64) && BigIntegerParts.TryGetInt64(d, out Int64 d64))
             return MultiplyInt64Fractions(a64, b64, c64, d64);
         else if (b == d || BigInteger.Abs(a) == BigInteger.Abs(c))
             return new BigRational(a * c, b * d, skipNormalize: true);
@@ -1556,7 +1515,7 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
     // Below 2^63 the gcd is taken in Int64 and a miss reuses both operands; beyond, the normalizing constructor cancels.
     private static BigRational ProductFromOnePair(BigInteger numerator, BigInteger denominator)
     {
-        if (TryGetInt64(numerator, out Int64 n) && TryGetInt64(denominator, out Int64 d))
+        if (BigIntegerParts.TryGetInt64(numerator, out Int64 n) && BigIntegerParts.TryGetInt64(denominator, out Int64 d))
         {
             Int64 originalDenominator = d;
             CancelPair(ref n, ref d);
@@ -1723,7 +1682,7 @@ public struct BigRational : IComparable, IComparable<BigRational>, IEquatable<Bi
     // The quotient of the numerator by the denominator, rounded toward zero, in Int64 when both are Int64 values other than Int64.MinValue.
     private static BigInteger TruncatedQuotient(BigRational value)
     {
-        if (TryGetInt64(value.Numerator, out Int64 numerator) && TryGetInt64(value.Denominator, out Int64 denominator))
+        if (BigIntegerParts.TryGetInt64(value.Numerator, out Int64 numerator) && BigIntegerParts.TryGetInt64(value.Denominator, out Int64 denominator))
             return numerator / denominator;
         else
             return BigInteger.Divide(value.Numerator, value.Denominator);
