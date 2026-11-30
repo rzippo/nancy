@@ -22,7 +22,17 @@ jobs:
       fail-fast: false
       matrix:
         nancy-release: [ "", ".LongRational" ]
-        target-framework: [ "net8.0", "net9.0", "net10.0" ]
+        target-framework: [ "net8.0", "net9.0", "net10.0", "net11.0" ]
+        include:
+          - target-framework: "net8.0"
+            nancy-framework: "net8.0"
+          - target-framework: "net9.0"
+            nancy-framework: "net9.0"
+          - target-framework: "net10.0"
+            nancy-framework: "net10.0"
+          # Nancy has no net11.0 target: the net11.0 tests run against its net10.0 build, as a .NET 11 application does
+          - target-framework: "net11.0"
+            nancy-framework: "net10.0"
     
     env:
       BUILD_CONFIG: "Release"
@@ -40,9 +50,10 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Build Nancy${{ matrix.nancy-release }}
-        run: dotnet build $NANCY --configuration $BUILD_CONFIG --framework ${{ matrix.target-framework }}
+        run: dotnet build $NANCY --configuration $BUILD_CONFIG --framework ${{ matrix.nancy-framework }}
 
       - name: Build Nancy.Tests${{ matrix.nancy-release }}
         run: dotnet build $NANCY_TESTS --configuration $BUILD_CONFIG --framework ${{ matrix.target-framework }}
