@@ -9799,7 +9799,13 @@ public class Curve : IStableHashCode, IToCodeString, IToMppgString
             var sequence = Sequence.MaxPlusConvolution(fCut, gCut, settings, cutEnd, cutCeiling, useIsomorphism: useIsomorphism);
 
             var resultEnd = sequence.Elements.Last(e => e.IsFinite).EndTime;
-            var resultT = resultEnd - d;
+            Rational resultT;
+            if (c.IsMinusInfinite)
+                // The result is -infinity after its last finite element, so the period starts where that element ends, no earlier than the origin.
+                resultT = resultEnd;
+            else
+                // Vertical filtering leaves the sequence valid up to its last finite element, so the period ends there.
+                resultT = resultEnd - d;
             var minT = Rational.Min(T, resultT);
 
             var result = new Curve(
