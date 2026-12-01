@@ -65,27 +65,27 @@ public class ReplaceByValueShapes
             () => Expressions.Scale(Ae, Three));
 
         yield return Case("an operand of a rational binary",
-            () => Expressions.RationalSubtraction(Two, Three).ReplaceByValue(Three, Two, false),
+            () => Expressions.RationalSubtraction(Two, Three).ReplaceByValue(Three, Two),
             () => Expressions.RationalSubtraction(Two, Two));
 
         yield return Case("the operand of a rational unary",
-            () => Expressions.Negate(Three).ReplaceByValue(Three, Two, false),
+            () => Expressions.Negate(Three).ReplaceByValue(Three, Two),
             () => Expressions.Negate(Two));
 
         yield return Case("an operand of a rational n-ary",
             () => Expressions.RationalMinimum([new Rational(1), new Rational(2), new Rational(3)],
                     ["one", "two", "three"])
-                .ReplaceByValue(Two, Three, false),
+                .ReplaceByValue(Two, Three),
             () => Expressions.RationalMinimum([new Rational(1), new Rational(3), new Rational(3)],
                 ["one", "three", "three"]));
 
         // A curve operand of a rational-valued node: the shape of hDev, vDev and zDev.
         yield return Case("a curve operand of a rational binary",
-            () => Expressions.HorizontalDeviation(Ae, Be).ReplaceByValue(Be, Ce, false),
+            () => Expressions.HorizontalDeviation(Ae, Be).ReplaceByValue(Be, Ce),
             () => Expressions.HorizontalDeviation(Ae, Ce));
 
         yield return Case("a curve operand of a rational unary",
-            () => Expressions.MaxValue(Ae).ReplaceByValue(Ae, Be, false),
+            () => Expressions.MaxValue(Ae).ReplaceByValue(Ae, Be),
             () => Expressions.MaxValue(Be));
 
         yield return Case("a partial n-ary match, keeping the unmatched operands",
@@ -109,8 +109,7 @@ public class ReplaceByValueShapes
                     ["one", "two", "three"])
                 .ReplaceByValue(
                     Expressions.RationalMinimum([new Rational(2), new Rational(3)], ["two", "three"]),
-                    Three,
-                    false),
+                    Three),
             () => Expressions.RationalMinimum([new Rational(1), new Rational(3)], ["one", "three"]));
 
         // ReplaceByValue currently returns a sequence expression unchanged, without an exception.
@@ -140,7 +139,7 @@ public class ReplaceByValueShapes
 
         yield return Case("a sequence operand of a rational binary",
             () => Expressions.HorizontalDeviation(Sa.Addition(Sb), Sc)
-                .ReplaceByValue(Sb, Sa, false),
+                .ReplaceByValue(Sb, Sa),
             () => Expressions.HorizontalDeviation(Sa.Addition(Sa), Sc));
 
         // A curve expression reached from inside a sequence one, which CurveCutExpression allows.
