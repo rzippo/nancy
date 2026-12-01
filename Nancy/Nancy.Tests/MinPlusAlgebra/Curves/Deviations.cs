@@ -1584,7 +1584,7 @@ public class Deviations
         yield return ["f -inf after 2", RateThenInfinite(2, 3, false), rate, (Rational) 4, (Rational) 2];
         // f - g is 3t on [0, 1[, -inf on [1, 2[, 6 at 2, then -inf
         yield return ["f -inf after 2, g +inf in its period", RateThenInfinite(2, 3, false), ZeroThenPlusInfinite, (Rational) 6, (Rational) 2];
-        // f - g is +inf on [0, 1[ and -inf on [1, 2[, a period no curve takes, nancy#175
+        // f - g is +inf on [0, 1[ and -inf on [1, 2[, a period no curve takes
         yield return ["f - g takes both infinities in its period", PlusInfiniteThenOne, ZeroThenPlusInfinite, Rational.PlusInfinity, (Rational) 0];
         // f - g is 5 on [0, 1[, then -inf: f grows faster, but never where both are finite
         yield return ["f grows faster only where f - g is -inf", FiveThenMinusInfiniteOrZero, ZeroThenPlusInfiniteFrom(2, 0), (Rational) 5, (Rational) 0];

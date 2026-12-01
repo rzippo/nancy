@@ -20,7 +20,7 @@ public class FirstInequivalence
 
     public static IEnumerable<object[]> Cases()
     {
-        // the same function, split differently: nancy#181
+        // the same function, split differently
         yield return ["t, as one segment and split at 1", Rate(2), RateSplitAtOne(2), null!];
         // split differently, and defined further: they differ only past 2
         yield return ["t, split differently, on [0, 2] and [0, 3]", Rate(2), RateSplitAtOne(3), (Rational?) 2];

@@ -30,7 +30,7 @@ public class PeriodTakingBothInfinities
     }
 
     /// <summary>
-    /// The period found after the transient reduction of nancy#173 took both infinities, from a curve given with a later start.
+    /// A pseudo-period that takes both infinities is rejected also when the curve is given with a later start, which the transient reduction moves earlier.
     /// </summary>
     [Fact]
     public void ConstructorsRejectAPeriodTakingBothInfinitiesAfterATransient()

@@ -7,7 +7,7 @@ using Xunit;
 namespace Unipi.Nancy.Tests.MinPlusAlgebra.Curves;
 
 /// <summary>
-/// An operand that is $-\infty$ at the origin reaches every time of the (min,+) convolution from there, so the result is $-\infty$ throughout; likewise $+\infty$ for the (max,+) convolution, nancy#183.
+/// An operand that is $-\infty$ at the origin reaches every time of the (min,+) convolution from there, so the result is $-\infty$ throughout; likewise $+\infty$ for the (max,+) convolution.
 /// </summary>
 public class ConvolutionInfiniteAtOrigin
 {

@@ -4,7 +4,7 @@ using Xunit;
 namespace Unipi.Nancy.Tests.MinPlusAlgebra.Curves;
 
 /// <summary>
-/// The constructors check and normalize the representation of a curve, so nothing can set it afterwards, as an object initializer could through an init setter, nancy#179.
+/// The constructors check and normalize the representation of a curve, so nothing can set it afterwards, as an object initializer could through an init setter.
 /// </summary>
 public class RepresentationAfterConstruction
 {

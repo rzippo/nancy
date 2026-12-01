@@ -7,7 +7,7 @@ namespace Unipi.Nancy.Tests.MinPlusAlgebra.Curves;
 
 /// <summary>
 /// The subadditive closure of a curve that takes $-\infty$ after the origin, and no $+\infty$, is the closure of its (min,+) restriction before its first $-\infty$, then $-\infty$;
-/// the superadditive closure mirrors it with $+\infty$, nancy#182, [TBP-CLOS-INF] Theorem 9.3 and Theorem 10.1.
+/// the superadditive closure mirrors it with $+\infty$, [TBP-CLOS-INF] Theorem 9.3 and Theorem 10.1.
 /// </summary>
 public class ClosureTakingAnInfinityAfterTheOrigin
 {
