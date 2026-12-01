@@ -6298,7 +6298,7 @@ public class Curve : IStableHashCode, IToCodeString, IToMppgString
                     {
                         // The chunks are a partition of the heights interval, so the largest of their suprema is the supremum of the gap.
                         var boundaries = Sequence.GetEvenBoundaries(heights, settings.DegreeOfParallelism, chunkBudget);
-                        // The chunks run on the operation's workers, so each cuts with its share of them, and with one translates periods serially as they are consumed, nancy#54.
+                        // The chunks run on the operation's workers, so each cuts with its share of them, and with one translates periods serially as they are consumed.
                         var chunkSettings = settings with { MaxDegreeOfParallelism = Math.Max(1, settings.DegreeOfParallelism / (boundaries.Length - 1)) };
                         return Sequence.ComputeSupremumInParallel(
                             support: heights,
@@ -6592,7 +6592,7 @@ public class Curve : IStableHashCode, IToCodeString, IToMppgString
                 // The window is partitioned at the start times of evenly spaced elements of both operands, each chunk with its own supremum.
                 // The chunks are a partition of the window, so the largest of their suprema is the supremum of f - g.
                 var boundaries = GetPointwisePairBoundaries(f, g, end, settings.DegreeOfParallelism, chunkBudget);
-                // The chunks run on the operation's workers, so each cuts with its share of them, and with one translates periods serially as they are consumed, nancy#54.
+                // The chunks run on the operation's workers, so each cuts with its share of them, and with one translates periods serially as they are consumed.
                 var chunkSettings = settings with { MaxDegreeOfParallelism = Math.Max(1, settings.DegreeOfParallelism / (boundaries.Length - 1)) };
                 supremum = Sequence.ComputeSupremumInParallel(
                     support: times,
