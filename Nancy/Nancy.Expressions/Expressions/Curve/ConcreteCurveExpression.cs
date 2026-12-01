@@ -29,6 +29,18 @@ public record ConcreteCurveExpression : CurveExpression, IExpressionLeaf
         _value = new Lazy<Curve>(curve);
     }
 
+    /// <summary>
+    /// Copy constructor.
+    /// </summary>
+    /// <param name="other">The leaf to copy.</param>
+    /// <remarks>
+    /// Made explicit so that the `with` operator carries the curve, which the leaf keeps in its value cache.
+    /// </remarks>
+    protected ConcreteCurveExpression(ConcreteCurveExpression other) : base(other)
+    {
+        _value = new Lazy<Curve>(other.Value);
+    }
+
     /// <inheritdoc />
     public override void Accept(ICurveExpressionVisitor visitor)
         => visitor.Visit(this);

@@ -30,6 +30,18 @@ public record ConcreteSequenceExpression : SequenceExpression, IExpressionLeaf
         _value = new Lazy<Sequence>(sequence);
     }
 
+    /// <summary>
+    /// Copy constructor.
+    /// </summary>
+    /// <param name="other">The leaf to copy.</param>
+    /// <remarks>
+    /// Made explicit so that the `with` operator carries the sequence, which the leaf keeps in its value cache.
+    /// </remarks>
+    protected ConcreteSequenceExpression(ConcreteSequenceExpression other) : base(other)
+    {
+        _value = new Lazy<Sequence>(other.Value);
+    }
+
     /// <inheritdoc />
     /// <remarks>
     /// The cached value is the sequence this leaf wraps, not a computed result, so there is nothing to reclaim by clearing it.

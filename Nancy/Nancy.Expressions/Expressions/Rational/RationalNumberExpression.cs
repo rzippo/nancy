@@ -24,6 +24,18 @@ public record RationalNumberExpression : RationalExpression, IExpressionLeaf
         _value = new Lazy<Rational>(number);
     }
 
+    /// <summary>
+    /// Copy constructor.
+    /// </summary>
+    /// <param name="other">The leaf to copy.</param>
+    /// <remarks>
+    /// Made explicit so that the `with` operator carries the number, which the leaf keeps in its value cache.
+    /// </remarks>
+    protected RationalNumberExpression(RationalNumberExpression other) : base(other)
+    {
+        _value = new Lazy<Rational>(other.Value);
+    }
+
     /// <inheritdoc />
     public override void Accept(IRationalExpressionVisitor visitor)
         => visitor.Visit(this);
