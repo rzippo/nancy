@@ -102,4 +102,14 @@ public class AdditivityChecks
 
         Assert.False(shortcutting.IsSuperAdditive);
     }
+
+    // 0 at the origin, 2 on ]0, 2], then -inf: f(1) + f(1) = 4 exceeds f(2) = 2.
+    [Fact]
+    public void IsSuperAdditive_AnswersOnACurveEndingAtMinusInfinity()
+    {
+        var curve = Curve.Subtraction(new StairCurve(2, 3), new DelayServiceCurve(2));
+        Assert.True(curve.ValueAt(1) + curve.ValueAt(1) > curve.ValueAt(2));
+
+        Assert.False(curve.IsSuperAdditive);
+    }
 }
