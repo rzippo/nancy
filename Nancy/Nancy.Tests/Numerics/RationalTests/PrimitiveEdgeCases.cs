@@ -304,7 +304,9 @@ public class PrimitiveEdgeCases
     [MemberData(nameof(InvalidComparisonObjectTestCases))]
     public void ComparableObjectImplementationRejectsNonRationalObjects(object other)
     {
-        Assert.Throws<ArgumentException>(() => ((IComparable)Rational.One).CompareTo(other));
+        var exception = Assert.Throws<ArgumentException>(() => ((IComparable)Rational.One).CompareTo(other));
+        Assert.StartsWith("Argument must be of type Rational", exception.Message);
+        Assert.Equal("obj", exception.ParamName);
     }
 
     public static List<(Rational value, bool isOne, bool isPositive, bool isNegative, bool isInteger)> PropertyCases =

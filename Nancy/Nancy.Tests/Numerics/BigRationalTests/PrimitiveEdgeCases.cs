@@ -357,7 +357,9 @@ public class PrimitiveEdgeCases
     [MemberData(nameof(InvalidComparisonObjectTestCases))]
     public void ComparableObjectImplementationRejectsNonRationalObjects(object other)
     {
-        Assert.Throws<ArgumentException>(() => ((IComparable)BigRational.One).CompareTo(other));
+        var exception = Assert.Throws<ArgumentException>(() => ((IComparable)BigRational.One).CompareTo(other));
+        Assert.StartsWith("Argument must be of type BigRational", exception.Message);
+        Assert.Equal("obj", exception.ParamName);
     }
 
     public static List<(BigRational value, bool isOne, bool isPositive, bool isNegative, bool isInteger)> PropertyCases =

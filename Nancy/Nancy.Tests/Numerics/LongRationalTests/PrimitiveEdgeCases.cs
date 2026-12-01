@@ -368,7 +368,9 @@ public class PrimitiveEdgeCases
     [MemberData(nameof(InvalidComparisonObjectTestCases))]
     public void ComparableObjectImplementationRejectsNonRationalObjects(object other)
     {
-        Assert.Throws<ArgumentException>(() => ((IComparable)LongRational.One).CompareTo(other));
+        var exception = Assert.Throws<ArgumentException>(() => ((IComparable)LongRational.One).CompareTo(other));
+        Assert.StartsWith("Argument must be of type LongRational", exception.Message);
+        Assert.Equal("obj", exception.ParamName);
     }
 
     public static List<(LongRational value, bool isOne, bool isPositive, bool isNegative, bool isInteger)> PropertyCases =
