@@ -32,9 +32,9 @@ RUN rm /home/dotnet/dotnet-install.sh
 ENV PATH="/home/dotnet/.dotnet:${PATH}"
 ENV DOTNET_ROOT="/home/dotnet/.dotnet"
 
-# Add act 0.2.62
+# Add act 0.2.99
 USER root
-RUN wget https://github.com/nektos/act/releases/download/v0.2.62/act_Linux_x86_64.tar.gz -O /home/dotnet/act_Linux_x86_64.tar.gz
+RUN wget https://github.com/nektos/act/releases/download/v0.2.99/act_Linux_x86_64.tar.gz -O /home/dotnet/act_Linux_x86_64.tar.gz
 RUN mkdir /usr/local/act && tar -C /usr/local/act -xzf /home/dotnet/act_Linux_x86_64.tar.gz
 ## Cleanup
 RUN rm /home/dotnet/act_Linux_x86_64.tar.gz
