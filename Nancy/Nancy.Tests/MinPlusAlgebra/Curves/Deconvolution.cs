@@ -98,6 +98,46 @@ public class Deconvolution
         Assert.True(Curve.Equivalent(expected, deconv));
     }
 
+    public static List<(Curve f, Curve g, Curve expected)> KnownCases =
+    [
+        // two arrival rates and three service rates: the result has three pieces
+        (
+            Curve.Minimum(new SigmaRhoArrivalCurve(20, 9), new SigmaRhoArrivalCurve(76, 2)),
+            Curve.Maximum(Curve.Maximum(new RateLatencyServiceCurve(1, 0), new RateLatencyServiceCurve(5, new Rational(12, 5))), new RateLatencyServiceCurve(15, new Rational(24, 5))),
+            Curve.Minimum(Curve.Minimum(new SigmaRhoArrivalCurve(56, 9), new SigmaRhoArrivalCurve(64, 5)), new SigmaRhoArrivalCurve(79, 2)).WithOriginAt(56)
+        ),
+        // the arrival curve has no burst
+        (
+            Curve.Minimum(new RateLatencyServiceCurve(5, 0), new SigmaRhoArrivalCurve(10, 1)),
+            new RateLatencyServiceCurve(2, 1),
+            Curve.Minimum(new SigmaRhoArrivalCurve(new Rational(19, 2), 2), new SigmaRhoArrivalCurve(11, 1)).WithOriginAt(new Rational(19, 2))
+        ),
+        // the first rate of the arrival curve exceeds that of the service curve
+        (
+            Curve.Minimum(new SigmaRhoArrivalCurve(1, 2), new SigmaRhoArrivalCurve(16, new Rational(1, 2))),
+            Curve.Maximum(new RateLatencyServiceCurve(1, 0), new RateLatencyServiceCurve(10, new Rational(9, 2))),
+            Curve.Minimum(Curve.Minimum(new SigmaRhoArrivalCurve(6, 2), new SigmaRhoArrivalCurve(11, 1)), new SigmaRhoArrivalCurve(16, new Rational(1, 2))).WithOriginAt(6)
+        ),
+        // the arrival curve is zero up to a latency
+        (
+            Curve.Convolution(new SigmaRhoArrivalCurve(10, 1), new RateLatencyServiceCurve(5, 1)),
+            new RateLatencyServiceCurve(2, 1),
+            Curve.Minimum(new SigmaRhoArrivalCurve(new Rational(15, 2), 2), new SigmaRhoArrivalCurve(10, 1)).WithOriginAt(new Rational(15, 2))
+        ),
+    ];
+
+    public static IEnumerable<object[]> KnownCasesTestCases()
+        => KnownCases.ToXUnitTestCases();
+
+    [Theory]
+    [MemberData(nameof(KnownCasesTestCases))]
+    public void DeconvolutionEquivalence(Curve f, Curve g, Curve expected)
+    {
+        var result = Curve.Deconvolution(f, g);
+        _testOutputHelper.WriteLine($"var result = {result.ToCodeString()}");
+        Assert.True(Curve.Equivalent(expected, result));
+    }
+
     public static List<(Curve f, Curve g)> UndefinedDeconvolutions =
     [
         // edge case: two UI curves, one from 1, the other from 5
@@ -303,6 +343,8 @@ public class Deconvolution
             pseudoPeriodLength: 1,
             pseudoPeriodHeight: 0
         ),
+        // zero up to a latency, then concave: the shortcut fires
+        Curve.Convolution(new SigmaRhoArrivalCurve(10, 1), new RateLatencyServiceCurve(5, 1)),
     ];
 
     public static IEnumerable<object[]> GetDelayDeconvolutionTestCases()
