@@ -260,7 +260,7 @@ public abstract record RationalExpression : IGenericExpression<Rational>, IVisit
     public RationalExpression ReplaceByValue<T1>(
         IGenericExpression<T1> expressionPattern,
         IGenericExpression<T1> newExpressionToReplace,
-        bool ignoreNotMatchedExpressions
+        bool ignoreNotMatchedExpressions = false
     )
         => (RationalExpression)ReplaceByValueWithResult(expressionPattern, newExpressionToReplace, ignoreNotMatchedExpressions).Expression;
 
