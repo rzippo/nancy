@@ -3,6 +3,7 @@ using Unipi.Nancy.Expressions.Utility;
 using Unipi.Nancy.Expressions.Nodes;
 using Unipi.Nancy.MinPlusAlgebra;
 using Unipi.Nancy.NetworkCalculus;
+using Unipi.Nancy.Numerics;
 using Xunit;
 
 namespace Unipi.Nancy.Expressions.Tests.Operands;
@@ -97,6 +98,29 @@ public class ExpressionCopySemantics
 
         Assert.Equal(102, replaced.Value.ValueAt(1));
         Assert.Equal(3, original.Value.ValueAt(1));
+    }
+
+    // A leaf has no operands to compute its value from, so a copy made with `with` has to carry the value over.
+    public static IEnumerable<object[]> LeafCopies()
+    {
+        var curveLeaf = new ConcreteCurveExpression(new ConstantCurve(1), "c");
+        yield return ["a curve leaf", curveLeaf, curveLeaf with { Generation = 2 }];
+
+        var sequenceLeaf = new ConcreteSequenceExpression(Sequence.Constant(1, 0, 3), "s");
+        yield return ["a sequence leaf", sequenceLeaf, sequenceLeaf with { Generation = 2 }];
+
+        var rationalLeaf = new RationalNumberExpression(new Rational(1, 2), "r");
+        yield return ["a rational leaf", rationalLeaf, rationalLeaf with { Generation = 2 }];
+    }
+
+    [Theory]
+    [MemberData(nameof(LeafCopies))]
+    public void ACopyOfALeafKeepsItsValue<T>(
+        string label, IGenericExpression<T> leaf, IGenericExpression<T> copy)
+    {
+        _ = label;
+
+        Assert.Equal(leaf.Value, copy.Value);
     }
 
     // Renaming is the one derivation that may keep the caches, the value being independent of the name.
