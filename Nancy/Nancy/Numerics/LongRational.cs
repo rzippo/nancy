@@ -319,7 +319,7 @@ public struct LongRational : IComparable, IComparable<LongRational>, IEquatable<
         if (obj == null)
             return 1;
         if (!(obj is LongRational))
-            throw new ArgumentException("Argument must be of type Rational", nameof(obj));
+            throw new ArgumentException("Argument must be of type LongRational", nameof(obj));
         return Compare(this, (LongRational)obj);
     }
 
