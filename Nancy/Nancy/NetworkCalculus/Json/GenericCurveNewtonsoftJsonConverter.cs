@@ -16,6 +16,30 @@ public class GenericCurveNewtonsoftJsonConverter : JsonConverter
 {
     private const string TypeName = "type";
 
+    /// <summary>
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$.
+    /// </summary>
+    public bool TestSubAdditivity { get; }
+
+    /// <summary>
+    /// Constructs a converter that tests that a curve read as <see cref="SubAdditiveCurve"/> is sub-additive with $f(0) = 0$.
+    /// </summary>
+    public GenericCurveNewtonsoftJsonConverter() : this(testSubAdditivity: true)
+    {
+    }
+
+    /// <summary>
+    /// Constructs a converter.
+    /// </summary>
+    /// <param name="testSubAdditivity">
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$, which costs a convolution of the curve with itself.
+    /// Skip the test only for documents known to hold such curves: the optimizations of <see cref="SubAdditiveCurve"/> rely on it, and give wrong results for any other curve.
+    /// </param>
+    public GenericCurveNewtonsoftJsonConverter(bool testSubAdditivity)
+    {
+        TestSubAdditivity = testSubAdditivity;
+    }
+
     /// <inheritdoc />
     public override bool CanConvert(Type objectType)
     {
@@ -42,6 +66,7 @@ public class GenericCurveNewtonsoftJsonConverter : JsonConverter
         }; 
 
     /// <inheritdoc />
+    /// <exception cref="InvalidOperationException">A curve read as <see cref="SubAdditiveCurve"/> is tested, and is not sub-additive with $f(0) = 0$.</exception>
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
@@ -51,7 +76,7 @@ public class GenericCurveNewtonsoftJsonConverter : JsonConverter
         // todo: can we move this check to each individual converter, skipping this switch?
         var typename = jo[TypeName]?.ToObject<string>(serializer);
         if (typename == null)
-            throw new InvalidOperationException("Invalid JSON format.");
+            throw new JsonSerializationException("Curve cannot be deserialized: missing type.");
         Curve? result;
         switch(typename)
         {
@@ -92,7 +117,7 @@ public class GenericCurveNewtonsoftJsonConverter : JsonConverter
                 break;
 
             case SubAdditiveCurve.TypeCode:
-                result = jo.ToObject<SubAdditiveCurve>(curveSerializer);
+                result = (Curve)new SubAdditiveCurveNewtonsoftJsonConverter(TestSubAdditivity).ReadJson(jo.CreateReader(), typeof(SubAdditiveCurve), null, curveSerializer);
                 break;
 
             case StairCurve.TypeCode:
@@ -117,6 +142,8 @@ public class GenericCurveNewtonsoftJsonConverter : JsonConverter
 
         if (result == null)
             throw new InvalidOperationException("Invalid JSON format.");
+        if (!objectType.IsInstanceOfType(result))
+            throw new JsonSerializationException($"{objectType.Name} cannot be deserialized: unexpected type {jo[TypeName]!.ToString(Formatting.None)}.");
         return result;
     }
 

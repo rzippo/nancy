@@ -15,7 +15,7 @@ public class StepCurveSystemJsonConverter : JsonConverter<StepCurve>
     /// Proxy record for the serialization of <see cref="StepCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainStepCurve(string type, Rational value, Rational stepTime);
+    public record PlainStepCurve([property: JsonRequired] string type, [property: JsonRequired] Rational value, [property: JsonRequired] Rational stepTime);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override StepCurve Read(

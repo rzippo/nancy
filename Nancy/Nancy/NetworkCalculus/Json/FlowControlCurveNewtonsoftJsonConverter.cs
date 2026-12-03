@@ -27,6 +27,7 @@ public class FlowControlCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(FlowControlCurve.TypeCode, "FlowControlCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

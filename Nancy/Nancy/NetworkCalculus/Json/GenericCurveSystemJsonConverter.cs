@@ -16,11 +16,39 @@ public class GenericCurveSystemJsonConverter : JsonConverter<Curve>
 {
     private const string TypeName = "type";
 
+    /// <summary>
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$.
+    /// </summary>
+    /// <remarks>
+    /// It applies to curves read as <see cref="Curve"/>: System.Text.Json reads a <see cref="SubAdditiveCurve"/> through its own converter, which tests unless given <see cref="SubAdditiveCurveSystemJsonConverter(bool)"/> with <c>false</c>.
+    /// </remarks>
+    public bool TestSubAdditivity { get; }
+
+    /// <summary>
+    /// Constructs a converter that tests that a curve read as <see cref="SubAdditiveCurve"/> is sub-additive with $f(0) = 0$.
+    /// </summary>
+    public GenericCurveSystemJsonConverter() : this(testSubAdditivity: true)
+    {
+    }
+
+    /// <summary>
+    /// Constructs a converter.
+    /// </summary>
+    /// <param name="testSubAdditivity">
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$, which costs a convolution of the curve with itself.
+    /// Skip the test only for documents known to hold such curves: the optimizations of <see cref="SubAdditiveCurve"/> rely on it, and give wrong results for any other curve.
+    /// </param>
+    public GenericCurveSystemJsonConverter(bool testSubAdditivity)
+    {
+        TestSubAdditivity = testSubAdditivity;
+    }
+
     // ugly hack?
     /// Proxy class for the serialization of <see cref="Curve"/>.
-    public record PlainCurve(string type, Sequence baseSequence, Rational pseudoPeriodStart, Rational pseudoPeriodLength, Rational pseudoPeriodHeight);
+    public record PlainCurve([property: JsonRequired] string type, [property: JsonRequired] Sequence baseSequence, [property: JsonRequired] Rational pseudoPeriodStart, [property: JsonRequired] Rational pseudoPeriodLength, [property: JsonRequired] Rational pseudoPeriodHeight);
     
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
+    /// <exception cref="InvalidOperationException">A curve read as <see cref="SubAdditiveCurve"/> is tested, and is not sub-additive with $f(0) = 0$.</exception>
     public override Curve Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -28,9 +56,14 @@ public class GenericCurveSystemJsonConverter : JsonConverter<Curve>
     {
         var readerClone = reader;
         var success = JsonDocument.TryParseValue(ref readerClone, out JsonDocument? document);
+        using var _ = document;
         if (!success || document == null)
             throw new JsonException("Curve cannot be deserialized: could not parse the JSON value.");
-        var type = document.RootElement.GetProperty(TypeName).GetString();
+        var type = document.RootElement.ValueKind == JsonValueKind.Object
+            && document.RootElement.TryGetProperty(TypeName, out var typeProperty)
+            && typeProperty.ValueKind == JsonValueKind.String
+                ? typeProperty.GetString()
+                : null;
 
         switch (type)
         {
@@ -59,7 +92,7 @@ public class GenericCurveSystemJsonConverter : JsonConverter<Curve>
                 return JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.FlowControlCurve)!;
 
             case SubAdditiveCurve.TypeCode:
-                return JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.SubAdditiveCurve)!;
+                return new SubAdditiveCurveSystemJsonConverter(TestSubAdditivity).Read(ref reader, typeof(SubAdditiveCurve), options);
 
             case StairCurve.TypeCode:
                 return JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.StairCurve)!;

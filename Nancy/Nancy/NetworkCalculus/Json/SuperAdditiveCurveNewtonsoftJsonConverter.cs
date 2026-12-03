@@ -25,6 +25,7 @@ public class SuperAdditiveCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(SuperAdditiveCurve.TypeCode, "SuperAdditiveCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

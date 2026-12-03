@@ -28,6 +28,7 @@ public class RaisedRateLatencyServiceCurveNewtonsoftJsonConverter : JsonConverte
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(RaisedRateLatencyServiceCurve.TypeCode, "RaisedRateLatencyServiceCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

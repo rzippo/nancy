@@ -15,7 +15,7 @@ public class StairCurveSystemJsonConverter : JsonConverter<StairCurve>
     /// Proxy record for the serialization of <see cref="StairCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainStairCurve(string type, Rational a, Rational b);
+    public record PlainStairCurve([property: JsonRequired] string type, [property: JsonRequired] Rational a, [property: JsonRequired] Rational b);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override StairCurve Read(

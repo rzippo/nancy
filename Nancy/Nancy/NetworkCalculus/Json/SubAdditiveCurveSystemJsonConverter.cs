@@ -11,7 +11,32 @@ namespace Unipi.Nancy.NetworkCalculus.Json;
 /// </summary>
 public class SubAdditiveCurveSystemJsonConverter : JsonConverter<SubAdditiveCurve>
 {
+    /// <summary>
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$.
+    /// </summary>
+    public bool TestSubAdditivity { get; }
+
+    /// <summary>
+    /// Constructs a converter that tests that a curve read as <see cref="SubAdditiveCurve"/> is sub-additive with $f(0) = 0$.
+    /// </summary>
+    public SubAdditiveCurveSystemJsonConverter() : this(testSubAdditivity: true)
+    {
+    }
+
+    /// <summary>
+    /// Constructs a converter.
+    /// </summary>
+    /// <param name="testSubAdditivity">
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$, which costs a convolution of the curve with itself.
+    /// Skip the test only for documents known to hold such curves: the optimizations of <see cref="SubAdditiveCurve"/> rely on it, and give wrong results for any other curve.
+    /// </param>
+    public SubAdditiveCurveSystemJsonConverter(bool testSubAdditivity)
+    {
+        TestSubAdditivity = testSubAdditivity;
+    }
+
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
+    /// <exception cref="InvalidOperationException">The curve is tested, and is not sub-additive with $f(0) = 0$.</exception>
     public override SubAdditiveCurve Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -20,8 +45,9 @@ public class SubAdditiveCurveSystemJsonConverter : JsonConverter<SubAdditiveCurv
         var plain = JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.PlainCurve);
         if (plain?.type != SubAdditiveCurve.TypeCode)
             throw new JsonException();
-        // the property is not re-verified: the value was serialized from a SubAdditiveCurve, and the test is a convolution
-        return new SubAdditiveCurve(plain.baseSequence, plain.pseudoPeriodStart, plain.pseudoPeriodLength, plain.pseudoPeriodHeight, doTest: false);
+        if (plain.baseSequence == null)
+            throw new JsonException("SubAdditiveCurve cannot be deserialized: baseSequence cannot be null.");
+        return new SubAdditiveCurve(plain.baseSequence, plain.pseudoPeriodStart, plain.pseudoPeriodLength, plain.pseudoPeriodHeight, doTest: TestSubAdditivity);
     }
 
     /// <inheritdoc cref="JsonConverter{T}.Write"/>

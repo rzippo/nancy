@@ -14,7 +14,7 @@ public class LongRationalSystemJsonConverter : JsonConverter<LongRational>
     /// <summary>
     /// Proxy record for the serialization of <see cref="LongRational"/>.
     /// </summary>
-    public record PlainLongRational(long num, long den);
+    public record PlainLongRational([property: JsonRequired] long num, [property: JsonRequired] long den);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override LongRational Read(
@@ -31,7 +31,16 @@ public class LongRationalSystemJsonConverter : JsonConverter<LongRational>
                 else if (reader.TryGetInt64(out long l))
                     return new LongRational(l);
                 else if (reader.TryGetDecimal(out decimal d))
-                    return new LongRational(d);
+                {
+                    try
+                    {
+                        return new LongRational(d);
+                    }
+                    catch (OverflowException e)
+                    {
+                        throw new JsonException($"Could not parse LongRational from: {d}", e);
+                    }
+                }
                 else
                     throw new JsonException($"Could not parse LongRational from: {Encoding.UTF8.GetString(reader.ValueSpan)}");
             }

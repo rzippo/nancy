@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Unipi.Nancy.MinPlusAlgebra;
 using Unipi.Nancy.NetworkCalculus;
@@ -27,6 +28,12 @@ namespace Unipi.Nancy;
 [JsonSerializable(typeof(Rational))]
 [JsonSerializable(typeof(BigRational))]
 [JsonSerializable(typeof(LongRational))]
+[JsonSerializable(typeof(Interval))]
+[JsonSerializable(typeof(Element))]
+[JsonSerializable(typeof(Point))]
+[JsonSerializable(typeof(Segment))]
+[JsonSerializable(typeof(IReadOnlyList<Element>))]
+[JsonSerializable(typeof(Sequence))]
 [JsonSerializable(typeof(Curve))]
 [JsonSerializable(typeof(ConvexCurve))]
 [JsonSerializable(typeof(ConcaveCurve))]

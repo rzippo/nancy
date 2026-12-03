@@ -20,6 +20,8 @@ public class ConcaveCurveSystemJsonConverter : JsonConverter<ConcaveCurve>
         var plain = JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.PlainCurve);
         if (plain?.type != ConcaveCurve.TypeCode)
             throw new JsonException();
+        if (plain.baseSequence == null)
+            throw new JsonException("ConcaveCurve cannot be deserialized: baseSequence cannot be null.");
         return new ConcaveCurve(plain.baseSequence, plain.pseudoPeriodStart, plain.pseudoPeriodLength, plain.pseudoPeriodHeight);
     }
 

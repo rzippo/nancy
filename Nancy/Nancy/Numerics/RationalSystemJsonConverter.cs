@@ -18,8 +18,10 @@ public class RationalSystemJsonConverter : JsonConverter<Rational>
         /// Proxy record for the serialization of <see cref="Rational"/>.
         /// </summary>
         public record PlainRational(
+            [property: JsonRequired]
             [property: JsonConverter(typeof(BigIntegerSystemJsonConverter))]
             BigInteger num, 
+            [property: JsonRequired]
             [property: JsonConverter(typeof(BigIntegerSystemJsonConverter))]
             BigInteger den
         );
@@ -27,7 +29,7 @@ public class RationalSystemJsonConverter : JsonConverter<Rational>
         /// <summary>
         /// Proxy record for the serialization of <see cref="Rational"/>.
         /// </summary>
-        public record PlainRational(long num, long den);
+        public record PlainRational([property: JsonRequired] long num, [property: JsonRequired] long den);
     #endif
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
@@ -40,17 +42,27 @@ public class RationalSystemJsonConverter : JsonConverter<Rational>
         {
             case JsonTokenType.Number:
             {
-                if (reader.TryGetInt32(out int i))
+                #if BIG_RATIONAL
+                if (BigIntegerSystemJsonConverter.TryReadInteger(ref reader, out BigInteger bi))
                 {
-                    return new Rational(i);
+                    return new Rational(bi);
                 }
-                else if (reader.TryGetInt64(out long l))
+                #else
+                if (reader.TryGetInt64(out long l))
                 {
                     return new Rational(l);
                 }
+                #endif
                 else if (reader.TryGetDecimal(out decimal d))
                 {
-                    return (Rational)d;
+                    try
+                    {
+                        return (Rational)d;
+                    }
+                    catch (OverflowException e)
+                    {
+                        throw new JsonException($"Could not parse Rational from: {d}", e);
+                    }
                 }
                 else
                     throw new JsonException($"Could not parse Rational from: {Encoding.UTF8.GetString(reader.ValueSpan)}");
@@ -59,7 +71,7 @@ public class RationalSystemJsonConverter : JsonConverter<Rational>
             #if BIG_RATIONAL
             case JsonTokenType.String:
             {
-                if (BigInteger.TryParse(reader.GetString(), out BigInteger bi))
+                if (BigIntegerSystemJsonConverter.TryReadInteger(ref reader, out BigInteger bi))
                 {
                     return new Rational(bi);
                 }

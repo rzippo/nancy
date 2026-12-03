@@ -25,34 +25,28 @@ public class BigRationalNewtonsoftJsonConverter : JsonConverter
         JsonSerializer serializer)
     {
         var jt = JToken.Load(reader);
-        if (jt.Type == JTokenType.Null)
-            throw new JsonSerializationException("BigRational cannot be deserialized: JSON value is null.");
-        if (jt.Type == JTokenType.Integer)
+        switch (jt.Type)
         {
-            return new BigRational(jt.ToObject<int>());
+            case JTokenType.Null:
+                throw new JsonSerializationException("BigRational cannot be deserialized: JSON value is null.");
+
+            case JTokenType.Integer:
+            case JTokenType.String:
+                return new BigRational(jt.ToBigInteger("the value", "BigRational"));
+
+            case JTokenType.Float:
+                return jt.ToRational("BigRational", d => new BigRational(d), x => new BigRational(x));
+
+            case JTokenType.Object:
+            {
+                var numTkn = jt.RequireNonNull(NumeratorName, "BigRational");
+                var denTkn = jt.RequireNonNull(DenominatorName, "BigRational");
+                return new BigRational(numTkn.ToBigInteger(NumeratorName, "BigRational"), denTkn.ToBigInteger(DenominatorName, "BigRational"));
+            }
+
+            default:
+                throw new JsonSerializationException($"BigRational cannot be deserialized: expected a number or an object, found {jt.Type}.");
         }
-
-        if (jt.Type == JTokenType.String)
-        {
-            var value = BigInteger.Parse(jt.ToString());
-            return new BigRational(value);
-        }
-
-        var numTkn = jt.RequireNonNull(NumeratorName, "BigRational");
-        var denTkn = jt.RequireNonNull(DenominatorName, "BigRational");
-
-        BigInteger num, den;
-        if (numTkn.Type == JTokenType.Integer)
-            num = numTkn.ToObject<long>();
-        else
-            num = BigInteger.Parse(numTkn.ToString());
-
-        if (denTkn.Type == JTokenType.Integer)
-            den = denTkn.ToObject<long>();
-        else
-            den = BigInteger.Parse(denTkn.ToString());
-
-        return new BigRational(num, den);
     }
 
     /// <inheritdoc />
@@ -64,14 +58,14 @@ public class BigRationalNewtonsoftJsonConverter : JsonConverter
 
         if (rational.Denominator == 1)
         {
-            writer.WriteValue(rational.Numerator);
+            JsonExtensions.ToJsonInteger(rational.Numerator).WriteTo(writer);
         }
         else
         {
             JObject jo = new JObject
             {
-                {NumeratorName, JToken.FromObject(rational.Numerator, serializer)},
-                {DenominatorName, JToken.FromObject(rational.Denominator, serializer)},
+                {NumeratorName, JsonExtensions.ToJsonInteger(rational.Numerator)},
+                {DenominatorName, JsonExtensions.ToJsonInteger(rational.Denominator)},
             };
             jo.WriteTo(writer);
         }

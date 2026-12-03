@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using Newtonsoft.Json;
+using Unipi.Nancy.MinPlusAlgebra.Json;
 using Unipi.Nancy.NetworkCalculus;
 using Unipi.Nancy.Numerics;
 using Unipi.Nancy.Utility;
@@ -22,6 +23,8 @@ namespace Unipi.Nancy.MinPlusAlgebra;
 /// </remarks>
 /// <docs position="4"/>
 [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
+[Newtonsoft.Json.JsonConverter(typeof(SegmentNewtonsoftJsonConverter))]
+[System.Text.Json.Serialization.JsonConverter(typeof(SegmentSystemJsonConverter))]
 public sealed class Segment : Element, IEquatable<Segment>
 {
     #if DO_LOG

@@ -28,6 +28,7 @@ public class TwoRatesServiceCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(TwoRatesServiceCurve.TypeCode, "TwoRatesServiceCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

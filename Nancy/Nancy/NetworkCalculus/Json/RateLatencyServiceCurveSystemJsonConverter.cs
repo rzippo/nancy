@@ -15,7 +15,7 @@ public class RateLatencyServiceCurveSystemJsonConverter : JsonConverter<RateLate
     /// Proxy record for the serialization of <see cref="RateLatencyServiceCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainRateLatencyServiceCurve(string type, Rational rate, Rational latency);
+    public record PlainRateLatencyServiceCurve([property: JsonRequired] string type, [property: JsonRequired] Rational rate, [property: JsonRequired] Rational latency);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override RateLatencyServiceCurve Read(

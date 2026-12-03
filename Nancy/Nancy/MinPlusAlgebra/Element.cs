@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.Json.Serialization;
 using JsonSubTypes;
 using Newtonsoft.Json;
+using Unipi.Nancy.MinPlusAlgebra.Json;
 using Unipi.Nancy.NetworkCalculus;
 using Unipi.Nancy.Numerics;
 using Unipi.Nancy.Utility;
@@ -18,9 +19,7 @@ namespace Unipi.Nancy.MinPlusAlgebra;
 [Newtonsoft.Json.JsonConverter(typeof(JsonSubtypes), "type")]
 [JsonSubtypes.KnownSubType(typeof(Point), Point.TypeCode)]
 [JsonSubtypes.KnownSubType(typeof(Segment), Segment.TypeCode)]
-[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
-[JsonDerivedType(typeof(Point), Point.TypeCode)]
-[JsonDerivedType(typeof(Segment), Segment.TypeCode)]
+[System.Text.Json.Serialization.JsonConverter(typeof(ElementSystemJsonConverter))]
 public abstract class Element : IStableHashCode, IToCodeString, IToMppgString
 {
     #region Serialization

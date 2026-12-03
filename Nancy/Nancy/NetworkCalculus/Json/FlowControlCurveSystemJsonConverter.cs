@@ -15,7 +15,7 @@ public class FlowControlCurveSystemJsonConverter : JsonConverter<FlowControlCurv
     /// Proxy record for the serialization of <see cref="FlowControlCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainFlowControlCurve(string type, Rational latency, Rational rate, Rational height);
+    public record PlainFlowControlCurve([property: JsonRequired] string type, [property: JsonRequired] Rational latency, [property: JsonRequired] Rational rate, [property: JsonRequired] Rational height);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override FlowControlCurve Read(

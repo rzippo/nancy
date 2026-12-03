@@ -9,8 +9,16 @@ using System;
 /// <summary>
 /// Represents an interval of Rational numbers, endpoints may or may not be included.
 /// </summary>
+[Newtonsoft.Json.JsonConverter(typeof(IntervalNewtonsoftJsonConverter))]
+[System.Text.Json.Serialization.JsonConverter(typeof(IntervalSystemJsonConverter))]
 public readonly struct Interval : IToCodeString
 {
+    /// <summary>
+    /// Type identification constant for JSON (de)serialization.
+    /// </summary>
+    /// <exclude />
+    public const string TypeCode = "interval";
+
     /// <summary>
     /// Lower (or left) endpoint of the interval.
     /// </summary>

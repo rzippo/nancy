@@ -16,7 +16,7 @@ public class RaisedRateLatencyServiceCurveSystemJsonConverter : JsonConverter<Ra
     /// </summary>
     // ugly hack?
     // withZeroOrigin is absent from values serialized before it was introduced, and defaults to false, which is how they were built
-    public record PlainRaisedRateLatencyServiceCurve(string type, Rational rate, Rational latency, Rational bufferShift, bool withZeroOrigin = false);
+    public record PlainRaisedRateLatencyServiceCurve([property: JsonRequired] string type, [property: JsonRequired] Rational rate, [property: JsonRequired] Rational latency, [property: JsonRequired] Rational bufferShift, bool withZeroOrigin = false);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override RaisedRateLatencyServiceCurve Read(

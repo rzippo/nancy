@@ -25,28 +25,27 @@ public class LongRationalNewtonsoftJsonConverter : JsonConverter
         JsonSerializer serializer)
     {
         var jt = JToken.Load(reader);
-        if (jt.Type == JTokenType.Null)
-            throw new JsonSerializationException("LongRational cannot be deserialized: JSON value is null.");
-        if (jt.Type == JTokenType.Integer)
+        switch (jt.Type)
         {
-            return new LongRational(jt.ToObject<int>());
+            case JTokenType.Null:
+                throw new JsonSerializationException("LongRational cannot be deserialized: JSON value is null.");
+
+            case JTokenType.Integer:
+                return new LongRational(jt.ToInt64("the value", "LongRational"));
+
+            case JTokenType.Float:
+                return jt.ToRational("LongRational", d => new LongRational(d), x => new LongRational(x));
+
+            case JTokenType.Object:
+            {
+                var numTkn = jt.RequireNonNull(NumeratorName, "LongRational");
+                var denTkn = jt.RequireNonNull(DenominatorName, "LongRational");
+                return new LongRational(numTkn.ToInt64(NumeratorName, "LongRational"), denTkn.ToInt64(DenominatorName, "LongRational"));
+            }
+
+            default:
+                throw new JsonSerializationException($"LongRational cannot be deserialized: expected a number or an object, found {jt.Type}.");
         }
-
-        var numTkn = jt.RequireNonNull(NumeratorName, "LongRational");
-        var denTkn = jt.RequireNonNull(DenominatorName, "LongRational");
-
-        long num, den;
-        if (numTkn.Type == JTokenType.Integer)
-            num = numTkn.ToObject<long>();
-        else
-            num = long.Parse(numTkn.ToString());
-
-        if (denTkn.Type == JTokenType.Integer)
-            den = denTkn.ToObject<long>();
-        else
-            den = long.Parse(denTkn.ToString());
-
-        return new LongRational(num, den);
     }
 
     /// <inheritdoc />

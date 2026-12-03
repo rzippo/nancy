@@ -15,6 +15,30 @@ public class SubAdditiveCurveNewtonsoftJsonConverter : JsonConverter
 {
     private const string TypeName = "type";
 
+    /// <summary>
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$.
+    /// </summary>
+    public bool TestSubAdditivity { get; }
+
+    /// <summary>
+    /// Constructs a converter that tests that a curve read as <see cref="SubAdditiveCurve"/> is sub-additive with $f(0) = 0$.
+    /// </summary>
+    public SubAdditiveCurveNewtonsoftJsonConverter() : this(testSubAdditivity: true)
+    {
+    }
+
+    /// <summary>
+    /// Constructs a converter.
+    /// </summary>
+    /// <param name="testSubAdditivity">
+    /// Whether a curve read as <see cref="SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$, which costs a convolution of the curve with itself.
+    /// Skip the test only for documents known to hold such curves: the optimizations of <see cref="SubAdditiveCurve"/> rely on it, and give wrong results for any other curve.
+    /// </param>
+    public SubAdditiveCurveNewtonsoftJsonConverter(bool testSubAdditivity)
+    {
+        TestSubAdditivity = testSubAdditivity;
+    }
+
     /// <inheritdoc />
     public override bool CanConvert(Type objectType)
     {
@@ -22,9 +46,11 @@ public class SubAdditiveCurveNewtonsoftJsonConverter : JsonConverter
     }
 
     /// <inheritdoc />
+    /// <exception cref="InvalidOperationException">The curve is tested, and is not sub-additive with $f(0) = 0$.</exception>
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(SubAdditiveCurve.TypeCode, "SubAdditiveCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 
@@ -33,13 +59,12 @@ public class SubAdditiveCurveNewtonsoftJsonConverter : JsonConverter
         Rational periodLength = jo.RequireNonNull<Rational>(CurveNewtonsoftJsonConverter.PseudoPeriodLengthName, "SubAdditiveCurve", serializer);
         Rational periodHeight = jo.RequireNonNull<Rational>(CurveNewtonsoftJsonConverter.PseudoPeriodHeightName, "SubAdditiveCurve", serializer);
 
-        // the property is not re-verified: the value was serialized from a SubAdditiveCurve, and the test is a convolution
         SubAdditiveCurve curve = new SubAdditiveCurve(
             baseSequence: sequence,
             pseudoPeriodStart: periodStart,
             pseudoPeriodLength: periodLength,
             pseudoPeriodHeight: periodHeight,
-            doTest: false
+            doTest: TestSubAdditivity
         );
         return curve;
     }

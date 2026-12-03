@@ -20,6 +20,8 @@ public class SuperAdditiveCurveSystemJsonConverter : JsonConverter<SuperAdditive
         var plain = JsonSerializer.Deserialize(ref reader, NancyJsonSerializerContext.Default.PlainCurve);
         if (plain?.type != SuperAdditiveCurve.TypeCode)
             throw new JsonException();
+        if (plain.baseSequence == null)
+            throw new JsonException("SuperAdditiveCurve cannot be deserialized: baseSequence cannot be null.");
         return new SuperAdditiveCurve(plain.baseSequence, plain.pseudoPeriodStart, plain.pseudoPeriodLength, plain.pseudoPeriodHeight);
     }
 

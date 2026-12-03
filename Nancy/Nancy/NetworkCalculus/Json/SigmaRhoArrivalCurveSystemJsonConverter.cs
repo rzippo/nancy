@@ -15,7 +15,7 @@ public class SigmaRhoArrivalCurveSystemJsonConverter : JsonConverter<SigmaRhoArr
     /// Proxy record for the serialization of <see cref="SigmaRhoArrivalCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainSigmaRhoArrivalCurve(string type, Rational sigma, Rational rho);
+    public record PlainSigmaRhoArrivalCurve([property: JsonRequired] string type, [property: JsonRequired] Rational sigma, [property: JsonRequired] Rational rho);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override SigmaRhoArrivalCurve Read(

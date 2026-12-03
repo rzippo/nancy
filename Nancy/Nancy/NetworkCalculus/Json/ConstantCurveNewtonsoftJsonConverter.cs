@@ -26,6 +26,7 @@ public class ConstantCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(ConstantCurve.TypeCode, "ConstantCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

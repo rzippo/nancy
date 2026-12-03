@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using Newtonsoft.Json;
+using Unipi.Nancy.MinPlusAlgebra.Json;
 using Unipi.Nancy.Numerics;
 using Unipi.Nancy.Utility;
 
@@ -25,6 +26,8 @@ namespace Unipi.Nancy.MinPlusAlgebra;
 /// </summary>
 /// <docs position="2"/>
 [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
+[Newtonsoft.Json.JsonConverter(typeof(SequenceNewtonsoftJsonConverter))]
+[System.Text.Json.Serialization.JsonConverter(typeof(SequenceSystemJsonConverter))]
 public sealed class Sequence : IEquatable<Sequence>, IStableHashCode, IToCodeString, IToMppgString
 {
     #if DO_LOG
@@ -577,6 +580,7 @@ public sealed class Sequence : IEquatable<Sequence>, IStableHashCode, IToCodeStr
     /// <summary>
     /// Returns the support interval of this sequence.
     /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public Interval Support =>
         new(
             DefinedFrom,
@@ -588,6 +592,7 @@ public sealed class Sequence : IEquatable<Sequence>, IStableHashCode, IToCodeStr
     /// <summary>
     /// Returns the image interval of this sequence.
     /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public Interval Image
     {
         get

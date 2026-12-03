@@ -16,8 +16,10 @@ public class BigRationalSystemJsonConverter : JsonConverter<BigRational>
     /// Proxy record for the serialization of <see cref="BigRational"/>.
     /// </summary>
     public record PlainBigRational(
+        [property: JsonRequired]
         [property: JsonConverter(typeof(BigIntegerSystemJsonConverter))]
         BigInteger num,
+        [property: JsonRequired]
         [property: JsonConverter(typeof(BigIntegerSystemJsonConverter))]
         BigInteger den
     );
@@ -32,10 +34,8 @@ public class BigRationalSystemJsonConverter : JsonConverter<BigRational>
         {
             case JsonTokenType.Number:
             {
-                if (reader.TryGetInt32(out int i))
-                    return new BigRational(i);
-                else if (reader.TryGetInt64(out long l))
-                    return new BigRational(l);
+                if (BigIntegerSystemJsonConverter.TryReadInteger(ref reader, out BigInteger bi))
+                    return new BigRational(bi);
                 else if (reader.TryGetDecimal(out decimal d))
                     return new BigRational(d);
                 else
@@ -44,7 +44,7 @@ public class BigRationalSystemJsonConverter : JsonConverter<BigRational>
 
             case JsonTokenType.String:
             {
-                if (BigInteger.TryParse(reader.GetString(), out BigInteger bi))
+                if (BigIntegerSystemJsonConverter.TryReadInteger(ref reader, out BigInteger bi))
                     return new BigRational(bi);
                 else
                     throw new JsonException($"Could not parse BigRational from: {reader.GetString()}");

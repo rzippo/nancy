@@ -15,7 +15,7 @@ public class TwoRatesServiceCurveSystemJsonConverter : JsonConverter<TwoRatesSer
     /// Proxy record for the serialization of <see cref="TwoRatesServiceCurve"/>.
     /// </summary>
     // ugly hack?
-    public record PlainTwoRatesServiceCurve(string type, Rational delay, Rational transientRate, Rational transientEnd, Rational steadyRate);
+    public record PlainTwoRatesServiceCurve([property: JsonRequired] string type, [property: JsonRequired] Rational delay, [property: JsonRequired] Rational transientRate, [property: JsonRequired] Rational transientEnd, [property: JsonRequired] Rational steadyRate);
 
     /// <inheritdoc cref="JsonConverter{T}.Read"/>
     public override TwoRatesServiceCurve Read(

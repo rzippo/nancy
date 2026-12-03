@@ -26,6 +26,7 @@ public class SigmaRhoArrivalCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(SigmaRhoArrivalCurve.TypeCode, "SigmaRhoArrivalCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 

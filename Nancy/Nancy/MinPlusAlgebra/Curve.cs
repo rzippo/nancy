@@ -4412,6 +4412,11 @@ public class Curve : IStableHashCode, IToCodeString, IToMppgString
     /// <summary>
     /// Deserializes a Curve.
     /// </summary>
+    /// <remarks>
+    /// A curve of type <c>subAdditiveCurve</c> is tested to be sub-additive with $f(0) = 0$, which costs a self-convolution.
+    /// To skip the test, deserialize with <see cref="GenericCurveNewtonsoftJsonConverter(bool)"/> given <c>false</c>.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">A curve of type <c>subAdditiveCurve</c> is not sub-additive with $f(0) = 0$.</exception>
     public static Curve FromJson(string json)
     {
         var curve = JsonConvert.DeserializeObject<Curve>(json, new GenericCurveNewtonsoftJsonConverter());

@@ -25,6 +25,7 @@ public class ConvexCurveNewtonsoftJsonConverter : JsonConverter
     public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jo = JObject.Load(reader);
+        jo.RequireType(ConvexCurve.TypeCode, "ConvexCurve");
 
         serializer.Converters.Add(new RationalNewtonsoftJsonConverter());
 
