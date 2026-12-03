@@ -10,6 +10,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing this expression throws an <see cref="InvalidOperationException"/> if the curve does not attain a minimum.
 /// Use <see cref="InfArgExpression"/> if the location of the infimum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MinArgExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

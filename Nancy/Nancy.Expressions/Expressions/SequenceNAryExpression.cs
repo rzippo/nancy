@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions;
 /// <summary>
 /// Class representing expressions whose value is a <see cref="Sequence"/> object and the root is an operation which accepts n (n >= 2) operands (which are sequence expressions) and is commutative and associative.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record
     SequenceNAryExpression : SequenceExpression, IGenericNAryExpression<Sequence, Sequence>, IExpressionNode // For operators on sequences that are commutative and associative
 {

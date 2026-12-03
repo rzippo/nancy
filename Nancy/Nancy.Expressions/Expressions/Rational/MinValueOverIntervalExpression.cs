@@ -11,6 +11,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing this expression throws an <see cref="InvalidOperationException"/> if the curve does not attain a minimum over the interval.
 /// Use <see cref="InfValueOverIntervalExpression"/> if the infimum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MinValueOverIntervalExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

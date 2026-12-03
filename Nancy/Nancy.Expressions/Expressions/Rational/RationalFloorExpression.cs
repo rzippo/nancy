@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the floor of a rational number, $\lfloor x \rfloor$.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalFloorExpression : RationalUnaryExpression<Rational>
 {
     /// <summary>

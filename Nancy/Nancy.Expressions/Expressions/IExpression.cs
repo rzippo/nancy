@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions;
 /// To be used as a common root for simple variable assignments.
 /// To have computation methods, see casts to other types like <see cref="CurveExpression"/> or <see cref="RationalExpression"/>.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IExpression
 {
     /// <summary>

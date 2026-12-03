@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions;
 /// Class representing expressions whose value is a <see cref="Curve"/> object and the root is an operation which
 /// accepts n (n >= 2) operands (which are curve expressions) and is commutative and associative.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record
     CurveNAryExpression : CurveExpression, IGenericNAryExpression<Curve, Curve>, IExpressionNode // For operators on curves that are commutative and associative
 {

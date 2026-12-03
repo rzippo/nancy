@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the sub-additive closure
 /// (<see cref="Curve.SuperAdditiveClosure(ComputationSettings)"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SuperAdditiveClosureExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

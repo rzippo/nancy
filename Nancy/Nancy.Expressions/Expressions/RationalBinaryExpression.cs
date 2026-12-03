@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions;
 /// </summary>
 /// <typeparam name="TLeftOperand">The type of the value of the left operand.</typeparam>
 /// <typeparam name="TRightOperand">The type of the value of the right operand.</typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record RationalBinaryExpression<TLeftOperand, TRightOperand> : RationalExpression, IGenericBinaryExpression<TLeftOperand, TRightOperand, Rational>, IExpressionNode
 {
     /// <summary>

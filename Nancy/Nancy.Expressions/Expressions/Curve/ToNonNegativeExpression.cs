@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the non-negative closure of a curve
 /// (<see cref="Curve.ToNonNegative"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ToNonNegativeExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

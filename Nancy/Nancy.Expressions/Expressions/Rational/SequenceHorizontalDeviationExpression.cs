@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the horizontal deviation between two sequence expressions.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceHorizontalDeviationExpression : RationalBinaryExpression<Sequence, Sequence>
 {
     /// <summary>

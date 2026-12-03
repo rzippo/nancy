@@ -9,6 +9,7 @@ namespace Unipi.Nancy.Expressions;
 /// </summary>
 /// <typeparam name="T1">The type of the value of the left operand</typeparam>
 /// <typeparam name="T2">The type of the value of the right operand</typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record CurveBinaryExpression<T1, T2> : CurveExpression, IGenericBinaryExpression<T1, T2, Curve>, IExpressionNode
 {
     /// <inheritdoc/>

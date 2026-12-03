@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the ceiling of a curve, $\lceil f(t) \rceil$
 /// (<see cref="Curve.Ceil"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record CeilExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

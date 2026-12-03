@@ -55,12 +55,15 @@ internal interface INodeStateWriter
 
 /// <summary>
 /// The JSON type of each expression node: its <c>type</c> code, how it is read, and the state it has beyond its operands.
+/// Both converters, <see cref="ExpressionNewtonsoftJsonConverter"/> and <see cref="ExpressionSystemJsonConverter"/>, write and read through it.
 /// </summary>
 /// <remarks>
 /// The codes are written out rather than derived from the class names, so that renaming a class does not change the format.
 /// </remarks>
 internal static class ExpressionJsonTypes
 {
+    internal const int DefaultMaxDepth = 64;
+
     internal const string TypeName = "type";
     internal const string NameName = "name";
     internal const string GenerationName = "generation";

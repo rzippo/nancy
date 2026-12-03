@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the lower pseudo-inverse of a sequence (<see cref="Sequence.LowerPseudoInverse"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceLowerPseudoInverseExpression : SequenceUnaryExpression<Sequence>
 {
     /// <summary>

@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the earliest boundary location of the supremum of a curve over an interval (<see cref="Curve.SupArgOverInterval"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SupArgOverIntervalExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

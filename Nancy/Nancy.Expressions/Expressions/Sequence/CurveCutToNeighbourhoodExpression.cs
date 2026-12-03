@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes a cut of a curve over a neighbourhood of an interval.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record CurveCutToNeighbourhoodExpression : SequenceUnaryExpression<Curve>
 {
     /// <summary>

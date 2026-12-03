@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the g.c.d. between rational numbers (or expressions)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalGreatestCommonDivisorExpression : RationalNAryExpression
 {
     /// <summary>

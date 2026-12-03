@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// minimum, i.e., if its infimum is not attained by any point of the curve. Use <see cref="InfValueExpression"/>
 /// if the infimum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MinValueExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

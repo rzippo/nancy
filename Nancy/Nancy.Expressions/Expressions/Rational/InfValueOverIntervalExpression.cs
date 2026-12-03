@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the infimum of a curve over an interval (<see cref="Curve.InfValueOverInterval"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record InfValueOverIntervalExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

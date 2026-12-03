@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the lower pseudo-inverse
 /// (<see cref="Curve.LowerPseudoInverse"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record LowerPseudoInverseExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

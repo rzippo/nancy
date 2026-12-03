@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the cut of a sequence over an interval.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceCutExpression : SequenceUnaryExpression<Sequence>
 {
     /// <summary>

@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the vertical shift of a sequence (<see cref="Sequence.VerticalShift"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceVerticalShiftExpression : SequenceBinaryExpression<Sequence, Rational>
 {
     /// <summary>

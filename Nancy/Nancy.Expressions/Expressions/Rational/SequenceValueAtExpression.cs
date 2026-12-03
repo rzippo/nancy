@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the value of a sequence at a time (<see cref="Sequence.ValueAt"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceValueAtExpression : RationalBinaryExpression<Sequence, Rational>
 {
     /// <summary>

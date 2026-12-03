@@ -10,6 +10,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing this expression throws an <see cref="InvalidOperationException"/> if the sequence does not attain a maximum.
 /// Use <see cref="SequenceSupArgExpression"/> if the location of the supremum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceMaxArgExpression : RationalUnaryExpression<Sequence>
 {
     /// <summary>

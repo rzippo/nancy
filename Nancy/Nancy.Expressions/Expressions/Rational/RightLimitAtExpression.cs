@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the right-limit value of the curve at a specific time.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RightLimitAtExpression : RationalBinaryExpression<Curve, Rational>
 {
     /// <summary>

@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression that computes the infimum value attained by a curve expression, $\inf_{t \ge 0} f(t)$
 /// (<see cref="Curve.InfValue"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record InfValueExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

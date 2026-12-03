@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the supremum of a sequence (<see cref="Sequence.SupValue"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceSupValueExpression : RationalUnaryExpression<Sequence>
 {
     /// <summary>

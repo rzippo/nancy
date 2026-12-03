@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the left limit of a sequence at a time (<see cref="Sequence.LeftLimitAt"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceLeftLimitAtExpression : RationalBinaryExpression<Sequence, Rational>
 {
     /// <summary>

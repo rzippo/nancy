@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing the expression will throw an <see cref="ArgumentException"/> 
 /// if the shift argument turns out to be infinite.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record HorizontalShiftExpression : CurveBinaryExpression<Curve, Rational>
 {
     /// <summary>

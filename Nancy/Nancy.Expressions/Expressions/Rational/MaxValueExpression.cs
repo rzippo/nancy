@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// maximum, i.e., if its supremum is not attained by any point of the curve. Use <see cref="SupValueExpression"/>
 /// if the supremum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MaxValueExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

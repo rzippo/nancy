@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the infimum of a sequence (<see cref="Sequence.InfValue"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceInfValueExpression : RationalUnaryExpression<Sequence>
 {
     /// <summary>

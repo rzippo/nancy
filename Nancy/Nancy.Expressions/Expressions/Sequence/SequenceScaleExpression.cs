@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the scaling of a sequence by a rational (<see cref="Sequence.Scale"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceScaleExpression : SequenceBinaryExpression<Sequence, Rational>
 {
     /// <summary>

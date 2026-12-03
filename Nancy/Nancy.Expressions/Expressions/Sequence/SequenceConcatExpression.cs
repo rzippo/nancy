@@ -10,6 +10,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// The operands are joined in order, the right one following the left, so this node is binary rather than n-ary:
 /// concatenation is associative but not commutative, and an n-ary node's operands are matched in any order.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceConcatExpression : SequenceBinaryExpression<Sequence, Sequence>
 {
     /// <summary>

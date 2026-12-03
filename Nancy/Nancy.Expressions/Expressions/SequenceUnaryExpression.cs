@@ -8,6 +8,7 @@ namespace Unipi.Nancy.Expressions;
 /// object.
 /// </summary>
 /// <typeparam name="T">The type of the value of the operand expression.</typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record SequenceUnaryExpression<T> : SequenceExpression, IGenericUnaryExpression<T, Sequence>, IExpressionNode
 {
     /// <summary>

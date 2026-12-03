@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the max-plus deconvolution
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MaxPlusDeconvolutionExpression : CurveBinaryExpression<Curve, Curve>
 {
     /// <summary>

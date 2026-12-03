@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions;
 /// Class representing expressions whose value is a <see cref="Rational"/> object and the root is an operation which
 /// accepts n (n >= 2) operands (which are rational expressions) and is commutative and associative.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record
     RationalNAryExpression : RationalExpression, IGenericNAryExpression<Rational, Rational>, IExpressionNode // For operators on rationals that are commutative and associative
 {

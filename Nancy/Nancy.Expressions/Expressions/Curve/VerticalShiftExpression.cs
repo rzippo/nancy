@@ -11,6 +11,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <remarks>
 /// The shift always moves the entire curve, including the point at the origin.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record VerticalShiftExpression : CurveBinaryExpression<Curve, Rational>
 {
     /// <summary>

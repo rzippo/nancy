@@ -14,6 +14,7 @@ namespace Unipi.Nancy.Expressions;
 /// The class aims at providing the main methods to build, manipulate and print expressions which evaluate to rational
 /// numbers and are based on NetCal curves.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record RationalExpression : IGenericExpression<Rational>, IVisitableRational, IValueCacheOwner
 {
     #region Properties

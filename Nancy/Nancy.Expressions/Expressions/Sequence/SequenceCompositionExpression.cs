@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the composition of two sequences (<see cref="Sequence.Composition(Sequence,Sequence)"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceCompositionExpression : SequenceBinaryExpression<Sequence, Sequence>
 {
     /// <summary>

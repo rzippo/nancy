@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing the expression will throw an <see cref="ArgumentException"/> 
 /// if the time argument turns out to be either negative or infinite.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ForwardByExpression : CurveBinaryExpression<Curve, Rational>
 {
     /// <summary>

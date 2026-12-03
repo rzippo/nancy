@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression that computes the supremum value attained by a curve expression, $\sup_{t \ge 0} f(t)$
 /// (<see cref="Curve.SupValue"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SupValueExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

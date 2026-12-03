@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions;
 /// <typeparam name="TExpressionResult">
 /// The type the expression evaluates to, either <see cref="Curve"/> or <see cref="Rational"/>.
 /// </typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericExpression<out TExpressionResult> : IExpression
 {
     /// <summary>

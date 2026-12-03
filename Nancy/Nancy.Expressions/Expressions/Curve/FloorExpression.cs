@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the floor of a curve, $\lfloor f(t) \rfloor$
 /// (<see cref="Curve.Floor"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record FloorExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

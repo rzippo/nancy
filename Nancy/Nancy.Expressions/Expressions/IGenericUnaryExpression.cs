@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions;
 /// </summary>
 /// <typeparam name="T">Operand type</typeparam>
 /// <typeparam name="TResult">Result type</typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericUnaryExpression<out T, out TResult> : IGenericExpression<TResult> 
 {
     /// <summary>

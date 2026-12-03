@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the ceiling of a rational number, $\lceil x \rceil$.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalCeilExpression : RationalUnaryExpression<Rational>
 {
     /// <summary>

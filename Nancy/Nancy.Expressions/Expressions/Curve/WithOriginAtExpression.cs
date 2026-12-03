@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the operation which enforces a curve to assume a given value at time 0.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record WithOriginAtExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

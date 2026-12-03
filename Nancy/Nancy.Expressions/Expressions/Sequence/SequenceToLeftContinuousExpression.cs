@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the left-continuous projection of a sequence (<see cref="Sequence.ToLeftContinuous"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceToLeftContinuousExpression : SequenceUnaryExpression<Sequence>
 {
     /// <summary>

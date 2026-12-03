@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the non-negative closure of a sequence (<see cref="Sequence.ToNonNegative"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceToNonNegativeExpression : SequenceUnaryExpression<Sequence>
 {
     /// <summary>

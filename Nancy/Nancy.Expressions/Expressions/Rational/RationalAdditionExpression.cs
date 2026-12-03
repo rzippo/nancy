@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// An expression that computes the addition between rational numbers.
 /// N-ary operator.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalAdditionExpression : RationalNAryExpression
 {
     /// <summary>

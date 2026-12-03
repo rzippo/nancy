@@ -5,6 +5,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class describing a placeholder for any rational expression (used for equivalences)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalPlaceholderExpression : RationalExpression, IPlaceholderExpression
 {
     /// <summary>

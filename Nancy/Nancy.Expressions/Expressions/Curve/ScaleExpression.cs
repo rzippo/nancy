@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the operation to scale a curve by a certain rational number
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ScaleExpression : CurveBinaryExpression<Curve, Rational>
 {
     /// <summary>

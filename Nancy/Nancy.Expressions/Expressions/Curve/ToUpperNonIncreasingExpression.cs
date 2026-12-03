@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the upper non-increasing closure, $\mathrm{UNI}$, of a curve
 /// (<see cref="Curve.ToUpperNonIncreasing"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ToUpperNonIncreasingExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

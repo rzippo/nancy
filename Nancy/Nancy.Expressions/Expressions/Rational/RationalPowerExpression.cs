@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression which computes the power of a rational number raised to a rational exponent.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalPowerExpression : RationalBinaryExpression<Rational, Rational>
 {
     /// <summary>

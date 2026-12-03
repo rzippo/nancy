@@ -11,6 +11,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing this expression throws an <see cref="InvalidOperationException"/> if the curve does not attain a maximum over the interval.
 /// Use <see cref="SupValueOverIntervalExpression"/> if the supremum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record MaxValueOverIntervalExpression : RationalUnaryExpression<Curve>
 {
     /// <summary>

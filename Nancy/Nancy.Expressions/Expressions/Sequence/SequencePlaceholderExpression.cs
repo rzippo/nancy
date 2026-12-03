@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class describing a placeholder for any sequence expression (used for equivalences).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequencePlaceholderExpression : SequenceExpression, IPlaceholderExpression
 {
     /// <summary>

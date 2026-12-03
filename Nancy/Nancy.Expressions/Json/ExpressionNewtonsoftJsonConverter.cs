@@ -12,6 +12,7 @@ namespace Unipi.Nancy.Expressions.Json;
 /// Newtonsoft.Json converter for expressions, which writes an expression as the tree of its nodes.
 /// </summary>
 /// <remarks>
+/// Writes and reads the same documents as <see cref="ExpressionSystemJsonConverter"/>.
 /// Each node is written as an object with its <c>type</c>, its <c>name</c> when it has one, its <c>generation</c> when it is not 0,
 /// its operands as <c>operand</c>, <c>left</c> and <c>right</c>, or <c>operands</c>, and any state the node has beyond its operands.
 /// A concrete curve, sequence or number is written as its <c>value</c>, and an interval as its <c>interval</c>, through the converters of Nancy.

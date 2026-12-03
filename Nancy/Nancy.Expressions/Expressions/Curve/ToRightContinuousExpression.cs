@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Class representing an expression whose root operation is the conversion of a curve to be right-continuous
 /// (<see cref="Curve.ToRightContinuous"/>)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ToRightContinuousExpression : CurveUnaryExpression<Curve>
 {
     /// <summary>

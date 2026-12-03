@@ -14,6 +14,7 @@ namespace Unipi.Nancy.Expressions;
 /// Class which describes NetCal expressions that evaluate to sequences.
 /// The class aims at providing the main methods to build, manipulate and print network calculus expressions.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public abstract record SequenceExpression : IGenericExpression<Sequence>, IVisitableSequence, IValueCacheOwner
 {
     #region Properties

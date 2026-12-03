@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class describing an expression composed of a concrete curve
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record ConcreteCurveExpression : CurveExpression, IExpressionLeaf
 {
     /// <summary>

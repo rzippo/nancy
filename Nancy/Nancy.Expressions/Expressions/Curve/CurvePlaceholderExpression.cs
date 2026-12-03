@@ -5,6 +5,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class describing a placeholder for any curve expression (used for equivalences)
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record CurvePlaceholderExpression : CurveExpression, IPlaceholderExpression
 {
     /// <summary>

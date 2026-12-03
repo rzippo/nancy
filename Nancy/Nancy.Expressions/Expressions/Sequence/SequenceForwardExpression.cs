@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression whose root operation is the forward shift of a sequence (<see cref="Sequence.Forward"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceForwardExpression : SequenceBinaryExpression<Sequence, Rational>
 {
     /// <summary>

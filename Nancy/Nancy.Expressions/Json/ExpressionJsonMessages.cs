@@ -1,7 +1,7 @@
 namespace Unipi.Nancy.Expressions.Json;
 
 /// <summary>
-/// The messages of the exceptions with which the expression converter rejects a document.
+/// The messages of the exceptions of both expression converters, so that a document is rejected alike by both.
 /// </summary>
 internal static class ExpressionJsonMessages
 {

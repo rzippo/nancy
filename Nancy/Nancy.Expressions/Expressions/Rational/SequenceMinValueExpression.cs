@@ -10,6 +10,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// Computing this expression throws an <see cref="InvalidOperationException"/> if the sequence does not attain a minimum.
 /// Use <see cref="SequenceInfValueExpression"/> if the infimum is sufficient.
 /// </remarks>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceMinValueExpression : RationalUnaryExpression<Sequence>
 {
     /// <summary>

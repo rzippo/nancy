@@ -7,6 +7,7 @@ namespace Unipi.Nancy.Expressions;
 /// <typeparam name="T1">Left operand type</typeparam>
 /// <typeparam name="T2">Right operand type</typeparam>
 /// <typeparam name="TResult">Result type</typeparam>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericBinaryExpression<out T1, out T2, out TResult> : IGenericExpression<TResult>
 {
     /// <summary>

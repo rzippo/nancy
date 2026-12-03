@@ -7,6 +7,27 @@ It is built on top of [Nancy] for the implementation of its operators, but it op
 
 Checkout the [webpage](https://rzippo.github.io/nancy/) for tutorials and the full documentation, or the [tutorial notebooks](./examples/) on GitHub to play directly with code.
 
+## Expression JSON
+
+System.Text.Json writes and reads a full expression tree by default, including expressions in collections and object properties.
+
+```csharp
+IExpression expression = new RationalNumberExpression(2, "x");
+string json = System.Text.Json.JsonSerializer.Serialize(expression);
+var copy = System.Text.Json.JsonSerializer.Deserialize<IExpression>(json);
+```
+
+For named references or custom expression settings, register an `ExpressionSystemJsonConverter` in the serializer options.
+With Newtonsoft.Json, use `expression.ToJson()` and the typed `FromJson` shortcuts, or register an `ExpressionNewtonsoftJsonConverter` with the serializer.
+
+System.Text.Json and the Newtonsoft.Json expression shortcuts normally use a depth limit of 64 nested JSON objects and arrays.
+Each n-ary operation uses two levels for its node and its operands array.
+For deeper trees, pass `new System.Text.Json.JsonSerializerOptions { MaxDepth = 128 }` to both System.Text.Json calls.
+When supplying your own `Utf8JsonReader`, set its limit in `JsonReaderOptions.MaxDepth`.
+With Newtonsoft.Json, pass `new JsonSerializerSettings { MaxDepth = 128, Converters = { new ExpressionNewtonsoftJsonConverter() } }` to both `JsonConvert` calls.
+An explicit `MaxDepth = null` allows unlimited depth on both reads and writes in Newtonsoft.Json.
+When registering the converter directly, specify a positive limit if you need a bound on writes as well as reads; Json.NET presents an omitted write limit to the converter as null.
+
 ## Academic attribution
 
 This software is an academic product, just like papers are. If you build on someone else's scientific ideas, you will obviously cite their paper reporting these ideas. 

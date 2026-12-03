@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression which computes the absolute value of a rational number.
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record RationalAbsoluteValueExpression : RationalUnaryExpression<Rational>
 {
     /// <summary>

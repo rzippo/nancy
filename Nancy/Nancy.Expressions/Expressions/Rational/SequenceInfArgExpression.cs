@@ -6,6 +6,7 @@ namespace Unipi.Nancy.Expressions.Nodes;
 /// <summary>
 /// Class representing an expression that computes the earliest boundary location of the infimum of a sequence (<see cref="Sequence.InfArg"/>).
 /// </summary>
+[System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public record SequenceInfArgExpression : RationalUnaryExpression<Sequence>
 {
     /// <summary>
