@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Unipi.Nancy.Expressions.Json;
 using Xunit;
+using SystemJson = System.Text.Json;
 
 namespace Unipi.Nancy.Expressions.Tests.Json;
 
@@ -19,7 +20,7 @@ public abstract class ExpressionJsonLibrary
     /// <summary>
     /// Every JSON library that has an expression converter.
     /// </summary>
-    public static IReadOnlyList<ExpressionJsonLibrary> All { get; } = [new NewtonsoftJson()];
+    public static IReadOnlyList<ExpressionJsonLibrary> All { get; } = [new NewtonsoftJson(), new SystemTextJson()];
 
     /// <summary>
     /// Every library, as theory data.
@@ -86,6 +87,45 @@ public abstract class ExpressionJsonLibrary
 
         public override ExpressionJsonConverterUnderTest WithManagedReferences(IDictionary<string, IExpression> references)
             => new NewtonsoftConverter(converter.WithManagedReferences(references));
+    }
+
+    private sealed class SystemTextJson : ExpressionJsonLibrary
+    {
+        public override Type Exception => typeof(SystemJson.JsonException);
+
+        public override ExpressionJsonConverterUnderTest Converter(ExpressionSettings? settings, bool testSubAdditivity, bool namedOperandsAsReferences)
+            => new SystemConverter(new ExpressionSystemJsonConverter
+            {
+                Settings = settings,
+                TestSubAdditivity = testSubAdditivity,
+                NamedOperandsAsReferences = namedOperandsAsReferences
+            });
+
+        public override string ToString() => "System.Text.Json";
+    }
+
+    private sealed class SystemConverter(ExpressionSystemJsonConverter converter) : ExpressionJsonConverterUnderTest
+    {
+        private readonly SystemJson.JsonSerializerOptions options = new() { Converters = { converter } };
+
+        public override string WriteAs<T>(T value) => SystemJson.JsonSerializer.Serialize(value, options);
+
+        public override T? Read<T>(string json) where T : class => SystemJson.JsonSerializer.Deserialize<T>(json, options);
+
+        public override ExpressionSettings? Settings => converter.Settings;
+        public override bool TestSubAdditivity => converter.TestSubAdditivity;
+        public override bool NamedOperandsAsReferences => converter.NamedOperandsAsReferences;
+        public override IDictionary<string, IExpression>? References => converter.References;
+        public override bool ManageReferences => converter.ManageReferences;
+
+        public override ExpressionJsonConverterUnderTest WithReferences(IDictionary<string, IExpression> references)
+            => new SystemConverter(converter.WithReferences(references));
+
+        public override ExpressionJsonConverterUnderTest WithManagedReferences()
+            => new SystemConverter(converter.WithManagedReferences());
+
+        public override ExpressionJsonConverterUnderTest WithManagedReferences(IDictionary<string, IExpression> references)
+            => new SystemConverter(converter.WithManagedReferences(references));
     }
 }
 

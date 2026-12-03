@@ -29,7 +29,7 @@ public class ExpressionJsonRoundTrip
     /// <summary>
     /// One expression of each node type, with its state set to values other than the defaults.
     /// </summary>
-    private static IExpression[] OneOfEachType() =>
+    internal static IExpression[] OneOfEachType() =>
         [
             new AdditionExpression([F, G], "e"),
             new CeilExpression(F, "e"),
@@ -361,6 +361,21 @@ public class ExpressionJsonRoundTrip
         var json = JObject.Parse(JsonConvert.SerializeObject(new CurvePlaceholderExpression("p") { Name = "2020-01-01T00:00:00" }, converter));
 
         Assert.Throws<JsonSerializationException>(() => json.ToObject<IExpression>(JsonSerializer.Create(new JsonSerializerSettings { Converters = [converter] })));
+    }
+
+    [Fact]
+    public void TheOptionsOfTheCallerDoNotChangeTheDocumentInSystemTextJson()
+    {
+        var expression = new SubtractionExpression(F, G, "x") { NonNegative = true }.WithGeneration(3);
+        var options = new System.Text.Json.JsonSerializerOptions
+        {
+            NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.WriteAsString,
+            Converters = { new ExpressionSystemJsonConverter() }
+        };
+
+        var json = System.Text.Json.JsonSerializer.Serialize<IExpression>(expression, options);
+
+        Assert.True(JToken.DeepEquals(JToken.Parse(expression.ToJson()), JToken.Parse(json)), json);
     }
 
     private static string[] MalformedJson() =>
