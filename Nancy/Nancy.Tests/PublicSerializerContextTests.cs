@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Unipi.Nancy.MinPlusAlgebra;
 using Unipi.Nancy.NetworkCalculus;
 using Unipi.Nancy.Numerics;
@@ -41,5 +42,57 @@ public class PublicSerializerContextTests
         var deserialized = JsonSerializer.Deserialize(serialization, NancyJsonSerializerContext.Default.RateLatencyServiceCurve);
 
         Assert.Equal(value, deserialized);
+    }
+
+    /// <summary>
+    /// The type information the context gives, by the name of its property, as in Nancy 1.6.1.
+    /// </summary>
+    [Theory]
+    [InlineData("BigInteger")]
+    [InlineData("BigRational")]
+    [InlineData("Boolean")]
+    [InlineData("ConcaveCurve")]
+    [InlineData("ConstantCurve")]
+    [InlineData("ConvexCurve")]
+    [InlineData("Curve")]
+    [InlineData("DelayServiceCurve")]
+    [InlineData("Element")]
+    [InlineData("FlowControlCurve")]
+    [InlineData("IReadOnlyListElement")]
+    [InlineData("Int32")]
+    [InlineData("Int64")]
+    [InlineData("Interval")]
+    [InlineData("LongRational")]
+    [InlineData("PlainBigRational")]
+    [InlineData("PlainConstantCurve")]
+    [InlineData("PlainCurve")]
+    [InlineData("PlainDelayServiceCurve")]
+    [InlineData("PlainFlowControlCurve")]
+    [InlineData("PlainLongRational")]
+    [InlineData("PlainRaisedRateLatencyServiceCurve")]
+    [InlineData("PlainRateLatencyServiceCurve")]
+    [InlineData("PlainRational")]
+    [InlineData("PlainSigmaRhoArrivalCurve")]
+    [InlineData("PlainStairCurve")]
+    [InlineData("PlainStepCurve")]
+    [InlineData("PlainTwoRatesServiceCurve")]
+    [InlineData("Point")]
+    [InlineData("RaisedRateLatencyServiceCurve")]
+    [InlineData("RateLatencyServiceCurve")]
+    [InlineData("Rational")]
+    [InlineData("Segment")]
+    [InlineData("Sequence")]
+    [InlineData("SigmaRhoArrivalCurve")]
+    [InlineData("StairCurve")]
+    [InlineData("StepCurve")]
+    [InlineData("String")]
+    [InlineData("SubAdditiveCurve")]
+    [InlineData("SuperAdditiveCurve")]
+    [InlineData("TwoRatesServiceCurve")]
+    public void TheContextGivesTheTypeInformationOf(string propertyName)
+    {
+        var property = typeof(NancyJsonSerializerContext).GetProperty(propertyName);
+        Assert.NotNull(property);
+        Assert.IsAssignableFrom<JsonTypeInfo>(property.GetValue(NancyJsonSerializerContext.Default));
     }
 }

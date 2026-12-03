@@ -170,8 +170,8 @@ public class SystemJsonTests
     [Fact]
     public void DeserializeNumberBeyondDecimalRangeThrowsJsonException()
     {
-        // 400 significant digits, too large for int/long/decimal, so every TryGet* in the Number branch fails and the fallback message path is what is under test here.
-        var overflowing = "1" + new string('0', 400);
+        // 400 significant digits and a fraction, too large for int/long/decimal and not an integer, so every parse in the Number branch fails and the fallback message path is what is under test here.
+        var overflowing = "1" + new string('0', 400) + ".5";
 
         var ex = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<BigRational>(overflowing));
 

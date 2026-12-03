@@ -54,6 +54,23 @@ public class ElementSystemJson
     
     [Theory]
     [MemberData(nameof(CoherencyTestCases))]
+    public void AnElementWrittenAsItsOwnTypeIsReadAsAnElement(Element element)
+    {
+        var serialization = JsonSerializer.Serialize(element, element.GetType());
+        output.WriteLine(serialization);
+        Assert.Equal(element, JsonSerializer.Deserialize<Element>(serialization));
+    }
+
+    [Theory]
+    [InlineData("{\"time\":3,\"value\":5}")]
+    [InlineData("{\"type\":\"curve\",\"time\":3,\"value\":5}")]
+    public void AnElementWithoutAKnownTypeIsRejected(string serialization)
+    {
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Element>(serialization));
+    }
+
+    [Theory]
+    [MemberData(nameof(CoherencyTestCases))]
     public void MethodsCoherency(Element element)
     {
         var serialization = element.ToString();

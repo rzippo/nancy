@@ -60,4 +60,22 @@ public class SequenceSystemJson
         var deserialized = JsonSerializer.Deserialize<Sequence>(serialization)!;
         Assert.Equal(expected, deserialized);
     }
+
+    [Fact]
+    public void ASequenceWithANullElementIsRejected()
+    {
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Sequence>("{\"elements\":[{\"type\":\"point\",\"time\":0,\"value\":0},null]}"));
+    }
+
+    [Fact]
+    public void ASequenceWithItsFieldNamedInAnotherCaseIsRejected()
+    {
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Sequence>("{\"Elements\":[{\"type\":\"point\",\"time\":0,\"value\":0}]}"));
+    }
+
+    [Fact]
+    public void ASequenceThatIsNotAnObjectIsRejected()
+    {
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Sequence>("[]"));
+    }
 }

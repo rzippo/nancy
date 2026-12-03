@@ -60,4 +60,22 @@ public class SequenceNewtonsoftJson
         var deserialized = JsonConvert.DeserializeObject<Sequence>(serialization, new RationalNewtonsoftJsonConverter())!;
         Assert.Equal(expected, deserialized);
     }
+
+    [Fact]
+    public void ASequenceWithANullElementIsRejected()
+    {
+        Assert.Throws<JsonSerializationException>(() => JsonConvert.DeserializeObject<Sequence>("{\"elements\":[{\"type\":\"point\",\"time\":0,\"value\":0},null]}"));
+    }
+
+    [Fact]
+    public void ASequenceWithItsFieldNamedInAnotherCaseIsRejected()
+    {
+        Assert.Throws<JsonSerializationException>(() => JsonConvert.DeserializeObject<Sequence>("{\"Elements\":[{\"type\":\"point\",\"time\":0,\"value\":0}]}"));
+    }
+
+    [Fact]
+    public void ASequenceThatIsNotAnObjectIsRejected()
+    {
+        Assert.Throws<JsonSerializationException>(() => JsonConvert.DeserializeObject<Sequence>("[]"));
+    }
 }
