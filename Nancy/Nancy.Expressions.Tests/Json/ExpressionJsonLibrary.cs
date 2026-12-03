@@ -48,17 +48,19 @@ public abstract class ExpressionJsonLibrary
     /// </summary>
     public abstract ExpressionJsonConverterUnderTest Converter(
         ExpressionSettings? settings = null,
-        bool testSubAdditivity = true);
+        bool testSubAdditivity = true,
+        bool namedOperandsAsReferences = false);
 
     private sealed class NewtonsoftJson : ExpressionJsonLibrary
     {
         public override Type Exception => typeof(JsonSerializationException);
 
-        public override ExpressionJsonConverterUnderTest Converter(ExpressionSettings? settings, bool testSubAdditivity)
+        public override ExpressionJsonConverterUnderTest Converter(ExpressionSettings? settings, bool testSubAdditivity, bool namedOperandsAsReferences)
             => new NewtonsoftConverter(new ExpressionNewtonsoftJsonConverter
             {
                 Settings = settings,
-                TestSubAdditivity = testSubAdditivity
+                TestSubAdditivity = testSubAdditivity,
+                NamedOperandsAsReferences = namedOperandsAsReferences
             });
 
         public override string ToString() => "Newtonsoft.Json";
@@ -72,6 +74,18 @@ public abstract class ExpressionJsonLibrary
 
         public override ExpressionSettings? Settings => converter.Settings;
         public override bool TestSubAdditivity => converter.TestSubAdditivity;
+        public override bool NamedOperandsAsReferences => converter.NamedOperandsAsReferences;
+        public override IDictionary<string, IExpression>? References => converter.References;
+        public override bool ManageReferences => converter.ManageReferences;
+
+        public override ExpressionJsonConverterUnderTest WithReferences(IDictionary<string, IExpression> references)
+            => new NewtonsoftConverter(converter.WithReferences(references));
+
+        public override ExpressionJsonConverterUnderTest WithManagedReferences()
+            => new NewtonsoftConverter(converter.WithManagedReferences());
+
+        public override ExpressionJsonConverterUnderTest WithManagedReferences(IDictionary<string, IExpression> references)
+            => new NewtonsoftConverter(converter.WithManagedReferences(references));
     }
 }
 
@@ -113,4 +127,11 @@ public abstract class ExpressionJsonConverterUnderTest
 
     public abstract ExpressionSettings? Settings { get; }
     public abstract bool TestSubAdditivity { get; }
+    public abstract bool NamedOperandsAsReferences { get; }
+    public abstract IDictionary<string, IExpression>? References { get; }
+    public abstract bool ManageReferences { get; }
+
+    public abstract ExpressionJsonConverterUnderTest WithReferences(IDictionary<string, IExpression> references);
+    public abstract ExpressionJsonConverterUnderTest WithManagedReferences();
+    public abstract ExpressionJsonConverterUnderTest WithManagedReferences(IDictionary<string, IExpression> references);
 }
