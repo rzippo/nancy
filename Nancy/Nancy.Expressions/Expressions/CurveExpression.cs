@@ -1,11 +1,13 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
+using Newtonsoft.Json;
 using Unipi.Nancy.Expressions.Equivalences;
 using Unipi.Nancy.Expressions.Utility;
 using Unipi.Nancy.Expressions.Nodes;
 using Unipi.Nancy.Expressions.Visitors;
 using Unipi.Nancy.MinPlusAlgebra;
 using Unipi.Nancy.Numerics;
+using Unipi.Nancy.Expressions.Json;
 
 namespace Unipi.Nancy.Expressions;
 
@@ -2816,4 +2818,35 @@ public abstract record CurveExpression : IGenericExpression<Curve>, IVisitableCu
         => curveExpression.VerticalShift(-rational);
 
     #endregion Methods
+
+    #region Json Methods
+
+    /// <inheritdoc />
+    public string ToJson()
+        => ExpressionNewtonsoftJsonConverter.ToJson(this);
+
+    /// <summary>
+    /// Deserializes a curve expression written by <see cref="ToJson"/>.
+    /// </summary>
+    /// <param name="json">The JSON document of the expression.</param>
+    /// <param name="settings">The settings given to every expression read.</param>
+    /// <returns>The expression.</returns>
+    /// <remarks>
+    /// A concrete curve read as <see cref="NetworkCalculus.SubAdditiveCurve"/> is tested to be sub-additive with $f(0) = 0$, which costs a convolution of the curve with itself.
+    /// To skip the test, or to read references to named expressions, deserialize with an <see cref="ExpressionNewtonsoftJsonConverter"/> so configured.
+    /// For documents deeper than 64 nested objects and arrays, register that converter with a larger <see cref="JsonSerializerSettings.MaxDepth"/>.
+    /// </remarks>
+    /// <exception cref="JsonSerializationException">The document is not a curve expression written by <see cref="ToJson"/>.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The document is null, or a concrete curve read as <see cref="NetworkCalculus.SubAdditiveCurve"/> is not sub-additive with $f(0) = 0$.
+    /// </exception>
+    public static CurveExpression FromJson(string json, ExpressionSettings? settings = null)
+    {
+        var expression = JsonConvert.DeserializeObject<CurveExpression>(json, new ExpressionNewtonsoftJsonConverter { Settings = settings });
+        if (expression == null)
+            throw new InvalidOperationException("Invalid JSON format.");
+        return expression;
+    }
+
+    #endregion Json Methods
 }

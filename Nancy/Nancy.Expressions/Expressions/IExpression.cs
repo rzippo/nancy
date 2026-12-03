@@ -81,6 +81,15 @@ public interface IExpression
     public string ToString();
 
     /// <summary>
+    /// Returns the serialization of the expression in JSON format, as the whole tree of its nodes.
+    /// </summary>
+    /// <remarks>
+    /// Written by <see cref="Json.ExpressionNewtonsoftJsonConverter"/> with its defaults; its documentation gives the format.
+    /// For trees deeper than 64 nested JSON objects and arrays, register the converter with a larger <see cref="Newtonsoft.Json.JsonSerializerSettings.MaxDepth"/>.
+    /// </remarks>
+    public string ToJson();
+
+    /// <summary>
     /// True if the expression has already been computed.
     /// </summary>
     public bool IsComputed { get; }
