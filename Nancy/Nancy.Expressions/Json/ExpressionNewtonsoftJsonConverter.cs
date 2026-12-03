@@ -25,6 +25,17 @@ namespace Unipi.Nancy.Expressions.Json;
 /// An explicit null allows unlimited depth. If the setting is omitted, Json.NET gives the converter a null write limit and the reader its usual depth limit.
 /// The writer counts from the expression root, and the reader counts from the document root.
 /// </para>
+/// <para>
+/// With <see cref="NamedOperandsAsReferences"/>, an operand that has a name is written as a reference to it, <c>{ "type": "reference", "name": … }</c>, instead of as its tree;
+/// the expression itself is written whole, whatever its name.
+/// Reading a reference takes the expression of that name from <see cref="References"/>.
+/// A sequence of expressions, such as the statements of a script, is so written one at a time, each referring to the named expressions before it.
+/// </para>
+/// <para>
+/// <see cref="WithReferences"/>, <see cref="WithManagedReferences()"/> and <see cref="WithManagedReferences(IDictionary{string, IExpression})"/> make a converter that does both,
+/// and choose who keeps <see cref="References"/> up to date: the caller, the converter, or both.
+/// Such a converter belongs to one script: its <see cref="References"/> are shared by every use of it, and of the serializer settings it is in.
+/// </para>
 /// </remarks>
 public class ExpressionNewtonsoftJsonConverter : JsonConverter
 {
@@ -41,6 +52,64 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
     /// Skip it only for documents known to hold such curves: the optimizations of <see cref="NetworkCalculus.SubAdditiveCurve"/> rely on it, and give wrong results for any other curve.
     /// </remarks>
     public bool TestSubAdditivity { get; init; } = true;
+
+    /// <summary>
+    /// If true, an operand that has a name is written as a reference to its name, not as its tree.
+    /// </summary>
+    public bool NamedOperandsAsReferences { get; init; }
+
+    /// <summary>
+    /// The expressions that references read resolve to, by name, or null if references are not read.
+    /// </summary>
+    /// <remarks>
+    /// Read at each reference, so a caller reading expressions one at a time can add each named one before reading the next.
+    /// Shared by every use of this converter, and of the serializer settings it is in.
+    /// </remarks>
+    public IDictionary<string, IExpression>? References { get; private init; }
+
+    /// <summary>
+    /// If true, each expression read that has a name is stored in <see cref="References"/> under its name, after it is read.
+    /// </summary>
+    /// <remarks>
+    /// Only the expression a read returns is stored, not the named expressions inside it,
+    /// and only once it is read, so that its own references resolve to the expressions read before it, as <c>x</c> in <c>x := x + 1</c>.
+    /// Every named expression read so counts as an assignment: reading back an expression written whole that is not one, such as a printed variable, replaces the entry with an equal copy.
+    /// </remarks>
+    public bool ManageReferences { get; private init; }
+
+    /// <summary>
+    /// A copy of this converter that writes named operands as references, and reads references from <paramref name="references"/>, which the caller keeps up to date.
+    /// </summary>
+    /// <param name="references">The expressions that references resolve to, by name.</param>
+    /// <returns>The converter, which only looks names up in <paramref name="references"/>.</returns>
+    public ExpressionNewtonsoftJsonConverter WithReferences(IDictionary<string, IExpression> references)
+        => CopyWithReferences(references, manageReferences: false);
+
+    /// <summary>
+    /// A copy of this converter that writes named operands as references, and reads references from the expressions it has read, by name.
+    /// </summary>
+    /// <returns>The converter, with <see cref="References"/> empty and <see cref="ManageReferences"/>.</returns>
+    public ExpressionNewtonsoftJsonConverter WithManagedReferences()
+        => CopyWithReferences(new Dictionary<string, IExpression>(), manageReferences: true);
+
+    /// <summary>
+    /// A copy of this converter that writes named operands as references, and reads references from <paramref name="references"/>,
+    /// to which it adds the expressions it reads, by name.
+    /// </summary>
+    /// <param name="references">The expressions that references resolve to, by name, which the caller may still change between reads.</param>
+    /// <returns>The converter, with <see cref="ManageReferences"/>.</returns>
+    public ExpressionNewtonsoftJsonConverter WithManagedReferences(IDictionary<string, IExpression> references)
+        => CopyWithReferences(references, manageReferences: true);
+
+    private ExpressionNewtonsoftJsonConverter CopyWithReferences(IDictionary<string, IExpression> references, bool manageReferences)
+        => new()
+        {
+            Settings = Settings,
+            TestSubAdditivity = TestSubAdditivity,
+            NamedOperandsAsReferences = true,
+            References = references,
+            ManageReferences = manageReferences
+        };
 
     private static readonly JsonSerializer ValueSerializer = JsonSerializer.Create(new JsonSerializerSettings
     {
@@ -81,9 +150,10 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
     /// The object is loaded without parsing dates, so that a name that looks like a date is read as it was written;
     /// a name already loaded as a date, as by <see cref="JObject.Parse(string)"/>, is rejected.
     /// Of a field written twice in an object, the last is read, as by the converters of Nancy.
+    /// With <see cref="ManageReferences"/>, the expression read is then stored in <see cref="References"/> under its name, if it has one.
     /// </remarks>
     /// <exception cref="JsonSerializationException">
-    /// The document is not an expression this converter writes, or not one of <paramref name="objectType"/>: a field is missing or of the wrong kind, a type is unknown, or an operand computes the wrong type.
+    /// The document is not an expression this converter writes, or not one of <paramref name="objectType"/>: a field is missing or of the wrong kind, a type is unknown, an operand computes the wrong type, or a reference does not resolve.
     /// </exception>
     /// <exception cref="InvalidOperationException">
     /// <see cref="TestSubAdditivity"/> is true, and a concrete curve read as <see cref="NetworkCalculus.SubAdditiveCurve"/> is not sub-additive with $f(0) = 0$.
@@ -110,6 +180,8 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
         var expression = Read(json);
         if (!objectType.IsInstanceOfType(expression))
             throw new JsonSerializationException(ExpressionJsonMessages.Expected(objectType, expression));
+        if (ManageReferences && !string.IsNullOrEmpty(expression.Name))
+            References![expression.Name] = expression;
         return expression;
     }
 
@@ -139,14 +211,14 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
             switch (node.Arity)
             {
                 case NodeArity.Unary:
-                    json.Add(OperandName, Write(children[0], remainingDepth - 1));
+                    json.Add(OperandName, WriteOperand(children[0], remainingDepth - 1));
                     break;
                 case NodeArity.Binary:
-                    json.Add(LeftName, Write(children[0], remainingDepth - 1));
-                    json.Add(RightName, Write(children[1], remainingDepth - 1));
+                    json.Add(LeftName, WriteOperand(children[0], remainingDepth - 1));
+                    json.Add(RightName, WriteOperand(children[1], remainingDepth - 1));
                     break;
                 case NodeArity.NAry:
-                    json.Add(OperandsName, new JArray(children.Select(operand => Write(operand, remainingDepth - 2))));
+                    json.Add(OperandsName, new JArray(children.Select(operand => WriteOperand(operand, remainingDepth - 2))));
                     break;
             }
         }
@@ -155,13 +227,18 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
         return json;
     }
 
+    private JObject WriteOperand(IExpression operand, int? remainingDepth)
+        => NamedOperandsAsReferences && !string.IsNullOrEmpty(operand.Name)
+            ? new JObject { { TypeName, ReferenceType }, { NameName, operand.Name } }
+            : Write(operand, remainingDepth);
+
     /// <summary>
     /// Reads an expression written by <see cref="Write"/>.
     /// </summary>
     /// <param name="json">The JSON object of the expression.</param>
     /// <returns>The expression, with <see cref="Settings"/>.</returns>
     /// <exception cref="JsonSerializationException">
-    /// <paramref name="json"/> is not an expression written by <see cref="Write"/>: a field is missing or of the wrong kind, a type is unknown, or an operand computes the wrong type.
+    /// <paramref name="json"/> is not an expression written by <see cref="Write"/>: a field is missing or of the wrong kind, a type is unknown, an operand computes the wrong type, or a reference does not resolve.
     /// </exception>
     /// <exception cref="InvalidOperationException">
     /// <see cref="TestSubAdditivity"/> is true, and a concrete curve read as <see cref="NetworkCalculus.SubAdditiveCurve"/> is not sub-additive with $f(0) = 0$.
@@ -171,11 +248,25 @@ public class ExpressionNewtonsoftJsonConverter : JsonConverter
         if (json[TypeName] == null)
             throw new JsonSerializationException(ExpressionJsonMessages.NoType);
         var code = RequireString(json, TypeName, TypeName);
+        if (code == ReferenceType)
+            return ReadReference(json);
         if (!ByCode.TryGetValue(code, out var entry))
             throw new JsonSerializationException(ExpressionJsonMessages.UnknownType(code));
 
         var expression = entry.Read(new NodeReader(json, code, this));
         return RestoreGeneration(expression, OptionalInt(json, GenerationName) ?? 0);
+    }
+
+    private IExpression ReadReference(JObject json)
+    {
+        var name = RequireString(json, ReferenceType, NameName);
+        if (name == "")
+            throw new JsonSerializationException(ExpressionJsonMessages.ReferenceNeedsName);
+        if (References == null)
+            throw new JsonSerializationException(ExpressionJsonMessages.NoReferences(name));
+        return References.TryGetValue(name, out var expression)
+            ? expression
+            : throw new JsonSerializationException(ExpressionJsonMessages.NoExpressionNamed(name));
     }
 
     private static JToken Require(JObject json, string code, string field)

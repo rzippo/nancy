@@ -44,6 +44,15 @@ internal static class ExpressionJsonMessages
     internal static string MustCompute(string field, string code, Type expected, IExpression read)
         => $"\"{field}\" of a \"{code}\" expression must compute a {expected.Name}, not {read.GetType().Name}.";
 
+    internal static string ReferenceNeedsName
+        => $"A reference needs a \"{ExpressionJsonTypes.NameName}\".";
+
+    internal static string NoReferences(string name)
+        => $"\"{name}\" is a reference, and no references were given to read it.";
+
+    internal static string NoExpressionNamed(string name)
+        => $"No expression is named \"{name}\".";
+
     internal static string Expected(Type expected, IExpression read)
         => $"Expected {expected.Name}, read {read.GetType().Name}.";
 }

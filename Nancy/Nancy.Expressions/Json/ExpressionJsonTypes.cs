@@ -69,6 +69,7 @@ internal static class ExpressionJsonTypes
     internal const string LeftName = "left";
     internal const string RightName = "right";
     internal const string OperandsName = "operands";
+    internal const string ReferenceType = "reference";
 
     internal const string PlaceholderName = "placeholder";
     internal const string NonNegativeName = "nonNegative";
