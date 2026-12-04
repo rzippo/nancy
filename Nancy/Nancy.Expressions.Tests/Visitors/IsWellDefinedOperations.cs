@@ -6,7 +6,7 @@ namespace Unipi.Nancy.Expressions.Tests.Visitors;
 
 public class IsWellDefinedOperations
 {
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void SuperAdditiveClosureOfALinearCurveIsWellDefined()
     {
         var service = new RateLatencyServiceCurve(3, 0).ToExpression("s");
@@ -14,7 +14,7 @@ public class IsWellDefinedOperations
         Assert.True(service.SuperAdditiveClosure().IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void LowerPseudoInverseOfAnArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -22,7 +22,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.LowerPseudoInverse().IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void UpperPseudoInverseOfAnArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -30,7 +30,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.UpperPseudoInverse().IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void MaxPlusConvolutionOfLinearCurvesIsWellDefined()
     {
         var service = new RateLatencyServiceCurve(3, 0).ToExpression("s");
@@ -38,7 +38,7 @@ public class IsWellDefinedOperations
         Assert.True(Expressions.MaxPlusConvolution(service, service).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void MaxPlusDeconvolutionOfLinearCurvesIsWellDefined()
     {
         var service = new RateLatencyServiceCurve(3, 0).ToExpression("s");
@@ -46,7 +46,7 @@ public class IsWellDefinedOperations
         Assert.True(Expressions.MaxPlusDeconvolution(service, service).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void CompositionOfLinearCurvesIsWellDefined()
     {
         var service = new RateLatencyServiceCurve(3, 0).ToExpression("s");
@@ -54,7 +54,7 @@ public class IsWellDefinedOperations
         Assert.True(Expressions.Composition(service, service).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void DelayedArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -62,7 +62,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.DelayBy(1).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void ForwardedArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -70,7 +70,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.ForwardBy(1).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void HorizontallyShiftedArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -78,7 +78,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.HorizontalShift(1).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void VerticallyShiftedArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -86,7 +86,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.VerticalShift(1).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void ScaledArrivalCurveIsWellDefined()
     {
         var arrival = new SigmaRhoArrivalCurve(2, 1).ToExpression("a");
@@ -94,7 +94,7 @@ public class IsWellDefinedOperations
         Assert.True(arrival.Scale(2).IsWellDefined);
     }
 
-    [Fact(Skip = "IsWellDefined visitor case is not implemented yet; tracked as nancy-expressions#215.")]
+    [Fact(Skip = "The IsWellDefined visitor has no implementation for this operation.")]
     public void DeconvolutionOfPositiveInfiniteCurvesIsNotWellDefined()
     {
         var left = Curve.PlusInfinite().ToExpression("f");
