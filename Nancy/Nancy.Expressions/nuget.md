@@ -7,6 +7,9 @@ It is built on top of [Nancy] for the implementation of its operators, but it op
 
 Checkout the [webpage](https://rzippo.github.io/nancy/) for tutorials and the full documentation, or the [tutorial notebooks](./examples/) on GitHub to play directly with code.
 
+To walk an expression tree, start with an `IExpression` and enumerate its `Children`.
+Each entry is an immediate operand in order, and a leaf has an empty list.
+
 ## Expression JSON
 
 System.Text.Json writes and reads a full expression tree by default, including expressions in collections and object properties.

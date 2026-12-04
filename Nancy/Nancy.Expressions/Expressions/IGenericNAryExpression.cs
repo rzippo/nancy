@@ -11,6 +11,9 @@ namespace Unipi.Nancy.Expressions;
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericNAryExpression<out T1, out TResult> : IGenericExpression<TResult>
 {
+    /// <inheritdoc />
+    IReadOnlyList<IExpression> IExpression.Children => Operands.ToList();
+
     /// <summary>
     /// The operands of the n-ary operator.
     /// </summary>

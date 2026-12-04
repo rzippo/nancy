@@ -80,9 +80,6 @@ public abstract record
     NodeArity IExpressionNode.Arity => NodeArity.NAry;
 
     /// <inheritdoc />
-    IReadOnlyList<IExpression> IExpressionNode.Children => Operands.ToList();
-
-    /// <inheritdoc />
     IExpression IExpressionNode.Rebuild(IReadOnlyList<IExpression> children)
         => WithOperands(children.Cast<IGenericExpression<Sequence>>().ToList());
 

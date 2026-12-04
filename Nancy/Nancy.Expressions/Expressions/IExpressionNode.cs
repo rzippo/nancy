@@ -36,11 +36,6 @@ internal interface IExpressionNode : IExpression
     NodeArity Arity { get; }
 
     /// <summary>
-    /// This node's operands, in order.
-    /// </summary>
-    IReadOnlyList<IExpression> Children { get; }
-
-    /// <summary>
     /// Returns a copy of this node with <paramref name="children"/> in place of its operands.
     /// </summary>
     /// <param name="children">The new operands, one per child, in the same order.</param>

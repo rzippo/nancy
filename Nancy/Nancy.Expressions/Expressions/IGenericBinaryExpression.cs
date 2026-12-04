@@ -10,6 +10,9 @@ namespace Unipi.Nancy.Expressions;
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericBinaryExpression<out T1, out T2, out TResult> : IGenericExpression<TResult>
 {
+    /// <inheritdoc />
+    IReadOnlyList<IExpression> IExpression.Children => [LeftOperand, RightOperand];
+
     /// <summary>
     /// Left operand of the operator.
     /// </summary>

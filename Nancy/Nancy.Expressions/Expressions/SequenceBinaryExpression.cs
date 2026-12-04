@@ -45,9 +45,6 @@ public abstract record SequenceBinaryExpression<T1, T2> : SequenceExpression, IG
     NodeArity IExpressionNode.Arity => NodeArity.Binary;
 
     /// <inheritdoc />
-    IReadOnlyList<IExpression> IExpressionNode.Children => [LeftOperand, RightOperand];
-
-    /// <inheritdoc />
     IExpression IExpressionNode.Rebuild(IReadOnlyList<IExpression> children)
         => WithOperands((IGenericExpression<T1>)children[0], (IGenericExpression<T2>)children[1]);
 }

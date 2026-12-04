@@ -325,7 +325,7 @@ public abstract record SequenceExpression : IGenericExpression<Sequence>, IVisit
         if (scope == CacheClearScope.SelfOnly)
             return;
 
-        foreach (var child in (this as IExpressionNode)?.Children ?? [])
+        foreach (var child in ((IExpression)this).Children)
         {
             if (scope == CacheClearScope.SubtreeUntilNamed && !string.IsNullOrEmpty(child.Name))
                 continue;

@@ -9,6 +9,9 @@ namespace Unipi.Nancy.Expressions;
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.ExpressionSystemJsonConverter))]
 public interface IGenericUnaryExpression<out T, out TResult> : IGenericExpression<TResult> 
 {
+    /// <inheritdoc />
+    IReadOnlyList<IExpression> IExpression.Children => [Operand];
+
     /// <summary>
     /// The single operand of the operator.
     /// </summary>

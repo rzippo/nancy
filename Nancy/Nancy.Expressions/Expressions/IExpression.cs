@@ -16,6 +16,16 @@ namespace Unipi.Nancy.Expressions;
 public interface IExpression
 {
     /// <summary>
+    /// The immediate operands in order, or an empty list for a leaf.
+    /// </summary>
+    /// <remarks>
+    /// A binary expression gives its left operand first.
+    /// Reading the list preserves the operand instances and does not compute them.
+    /// The unary, binary and n-ary expression interfaces supply their operands here.
+    /// </remarks>
+    public IReadOnlyList<IExpression> Children => [];
+
+    /// <summary>
     /// The name of the expression.
     /// </summary>
     /// <remarks>

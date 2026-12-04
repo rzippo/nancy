@@ -53,9 +53,6 @@ public abstract record CurveBinaryExpression<T1, T2> : CurveExpression, IGeneric
     NodeArity IExpressionNode.Arity => NodeArity.Binary;
 
     /// <inheritdoc />
-    IReadOnlyList<IExpression> IExpressionNode.Children => [LeftOperand, RightOperand];
-
-    /// <inheritdoc />
     IExpression IExpressionNode.Rebuild(IReadOnlyList<IExpression> children)
         => WithOperands((IGenericExpression<T1>)children[0], (IGenericExpression<T2>)children[1]);
 }

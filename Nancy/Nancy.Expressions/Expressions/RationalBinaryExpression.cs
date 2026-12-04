@@ -56,9 +56,6 @@ public abstract record RationalBinaryExpression<TLeftOperand, TRightOperand> : R
     NodeArity IExpressionNode.Arity => NodeArity.Binary;
 
     /// <inheritdoc />
-    IReadOnlyList<IExpression> IExpressionNode.Children => [LeftOperand, RightOperand];
-
-    /// <inheritdoc />
     IExpression IExpressionNode.Rebuild(IReadOnlyList<IExpression> children)
         => WithOperands((IGenericExpression<TLeftOperand>)children[0], (IGenericExpression<TRightOperand>)children[1]);
 }

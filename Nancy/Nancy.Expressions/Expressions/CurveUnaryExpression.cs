@@ -46,9 +46,6 @@ public abstract record CurveUnaryExpression<T> : CurveExpression, IGenericUnaryE
     NodeArity IExpressionNode.Arity => NodeArity.Unary;
 
     /// <inheritdoc />
-    IReadOnlyList<IExpression> IExpressionNode.Children => [Operand];
-
-    /// <inheritdoc />
     IExpression IExpressionNode.Rebuild(IReadOnlyList<IExpression> children)
         => WithOperand((IGenericExpression<T>)children[0]);
 }
