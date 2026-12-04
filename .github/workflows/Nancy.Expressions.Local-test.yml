@@ -6,14 +6,16 @@ on:
     branches:
       - master
     paths:
-      - 'Nancy/Nancy.Expressions/*'
-      - 'Nancy/Nancy.Expressions.Tests/*'
+      - 'Nancy/Nancy.Expressions/**'
+      - 'Nancy/Nancy.Expressions.Tests/**'
+      - '.github/workflows/Nancy.Expressions.Local-test.yml'
   pull_request:
     branches:
       - master
     paths:
-      - 'Nancy/Nancy.Expressions/*'
-      - 'Nancy/Nancy.Expressions.Tests/*'
+      - 'Nancy/Nancy.Expressions/**'
+      - 'Nancy/Nancy.Expressions.Tests/**'
+      - '.github/workflows/Nancy.Expressions.Local-test.yml'
 
 jobs:
   Nancy-Expressions-Local-test:
