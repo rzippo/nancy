@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-framework: [ "net8.0", "net9.0", "net10.0" ]
+        target-framework: [ "net8.0", "net9.0", "net10.0", "net11.0" ]
     
     env:
       BUILD_CONFIG: "Release"
@@ -39,8 +39,10 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Build Nancy.Expressions
+        if: matrix.target-framework != 'net11.0'
         run: dotnet build $NANCY_EXPRESSIONS --configuration $BUILD_CONFIG --framework ${{ matrix.target-framework }}
 
       - name: Build Nancy.Expressions.Tests

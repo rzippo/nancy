@@ -30,6 +30,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Build Nancy.Expressions
         run: dotnet build $NANCY_EXPRESSIONS --configuration $BUILD_CONFIG
@@ -42,6 +43,7 @@ jobs:
           dotnet test --project $NANCY_EXPRESSIONS_TESTS --configuration $BUILD_CONFIG --framework net8.0
           dotnet test --project $NANCY_EXPRESSIONS_TESTS --configuration $BUILD_CONFIG --framework net9.0
           dotnet test --project $NANCY_EXPRESSIONS_TESTS --configuration $BUILD_CONFIG --framework net10.0
+          dotnet test --project $NANCY_EXPRESSIONS_TESTS --configuration $BUILD_CONFIG --framework net11.0
 
       - name: Pack
         run: dotnet pack $NANCY_EXPRESSIONS --configuration $BUILD_CONFIG --no-restore --no-build
