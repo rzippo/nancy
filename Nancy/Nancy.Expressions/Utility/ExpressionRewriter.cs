@@ -174,13 +174,14 @@ internal static class ExpressionRewriter
             StepKind.InnerOperand when node.Arity == NodeArity.Unary => 0,
             StepKind.LeftOperand when node.Arity == NodeArity.Binary => 0,
             StepKind.RightOperand when node.Arity == NodeArity.Binary => 1,
-            StepKind.IndexedOperand when node.Arity == NodeArity.NAry && step.Index < node.Children.Count => step.Index,
-            StepKind.IndexedOperand when node.Arity == NodeArity.NAry =>
-                throw OperandIndexOutOfRange(step, node.Children.Count, expression),
+            StepKind.IndexedOperand when node.Arity == NodeArity.NAry => step.Index,
             _ => throw StepDoesNotFit(step, expression)
         };
 
         var children = node.Children;
+        if (step.Kind == StepKind.IndexedOperand && childIndex >= children.Count)
+            throw OperandIndexOutOfRange(step, children.Count, expression);
+
         var newChild = ReplaceAt(
             children[childIndex],
             steps,
